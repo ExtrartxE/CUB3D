@@ -32,7 +32,10 @@ typedef struct s_simu
 	double	dir;		// [0 ; 90 ; 180 ; 270] => [straight ; right ; back ; left]
 	int	index_x;		// case where we are before movement.
 	int	index_y;		//
-	t_map	*map	// ALL the data obtained for the .cub file
+	t_map	*map;	// ALL the data obtained for the .cub file
+	double	wall_size;
+	double	char_size;
+	double	coll_radius;	// Dependant from wall_size (more accurately to cell_size but we expect them to be equal))
 }				t_simu;
 
 #endif
