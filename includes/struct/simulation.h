@@ -1,0 +1,37 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simulation.h                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/22 14:17:12 by praucq            #+#    #+#             */
+/*   Updated: 2025/10/22 18:09:43 by praucq           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef SIMULATION_H
+# define SIMULATION_H
+
+# include <fcntl.h>
+# include <unistd.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <sys/time.h>
+# include "../libft/libft.h"
+
+# include "map.h"
+
+typedef struct s_simu
+{
+	int	x_calc;	//
+	int	y_calc;	//
+	int	x_view;	// location of point of view.
+	int	y_view;	//
+	double	angle;		// Where we look at.	0.0 => north	90.0 => east
+	double	dir;		// [0 ; 90 ; 180 ; 270] => [straight ; right ; back ; left]
+	int	index_x;		// case where we are before movement.
+	int	index_y;		//
+}				t_simu;
+
+#endif
