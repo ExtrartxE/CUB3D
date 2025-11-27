@@ -24,14 +24,15 @@
 
 typedef struct s_simu
 {
-	int	x_calc;	//
-	int	y_calc;	//
+	int	x_calc;		// Coords used for calculations only
+	int	y_calc;		//
 	int	x_view;	// location of point of view.
 	int	y_view;	//
 	double	angle;		// Where we look at.	0.0 => north	90.0 => east
 	double	dir;		// [0 ; 90 ; 180 ; 270] => [straight ; right ; back ; left]
 	int	index_x;		// case where we are before movement.
 	int	index_y;		//
+	t_map	*map	// ALL the data obtained for the .cub file
 }				t_simu;
 
 #endif
