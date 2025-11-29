@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:21:01 by praucq            #+#    #+#             */
-/*   Updated: 2025/11/05 16:26:33 by praucq           ###   ########.fr       */
+/*   Updated: 2025/11/29 18:09:48 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,34 +37,16 @@ static	int	check_file_path_validity(char *path)
 int	main(int ac, char **av)
 {
 	int		fd;
-	t_map	*map;
+	t_simu	simu;
 
 	if (ac != 2)
 		error_msg("Error\nProgram usage : ./cub3d <filename.cub>\n");
+	init_simu_state(&simu);
 	fd = check_file_path_validity(av[1]);
-	map = texture_and_validity_parser(fd);
-	/* If we reach here, the map should be parsed properly
-		and saved into map->map.
-	Every single external information we needed from the .cub file is saved
-		in our map structure.
-	Time to do magic */
-
-	/*
-		WARNING
-		WARNING
-		WARNING
-		I do check if the given paths to the map's walls' textures
-			actually lead to existing and readable files
-		BUT : That function's call is currently in comment due to
-			the current lack of proper files for said textures
-
-		  Call's location : texture_and_validity_parser(int fd) in parser_map.c
-		  function's call : check_textures_existence(&map_data, curr_line, fd);
-	*/
-
-	print_map_data(map);
-	/* With the function just above, we can confirm
-		what we have at this point if no error occured during parsing. */
-
-	map_cleaner(&map);
+	simu.map = texture_and_validity_parser(fd);
+	init_data_mlx(&simu);
+	init_mlx(&simu);
+	init_player_state(&simu);
+	start_game(&simu);
+	return (0);
 }

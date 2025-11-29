@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: praucq <praucq@student.s19.be>             +#+  +:+       +#+         #
+#    By: paboute <paboute@student.s19.be>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/11/04 20:12:03 by praucq           ###   ########.fr        #
+#    Updated: 2025/11/29 18:46:00 by paboute          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,8 @@ PAR = $(SRC)/parser
 ERR = $(SRC)/error
 STR = $(SRC)/struct
 GNL = gnl
+INIT_DATA = $(SRC)/init_data
+MLX = $(SRC)/mlx
 
 MY_SOURCES =	$(SRC)/main.c \
 				$(SRC)/cleaner.c \
@@ -34,8 +36,11 @@ MY_SOURCES =	$(SRC)/main.c \
 				$(ERR)/error.c \
 				$(ERR)/error_textures.c \
 				$(GNL)/ft_get_next_line.c \
-				$(GNL)/ft_get_next_line_utils.c
-
+				$(GNL)/ft_get_next_line_utils.c \
+				$(MLX)/mlx_setup.c \
+				$(INIT_DATA)/init_data.c \
+				$(MLX)/mlx_utils.c \
+				$(MLX)/event.c
 
 MY_INCLUDES = 	includes/parser.h \
 				includes/error.h \
@@ -43,6 +48,8 @@ MY_INCLUDES = 	includes/parser.h \
 				includes/printer.h \
 				includes/struct/map.h \
 				includes/struct/simulation.h \
+				includes/struct/mlx_data.h \
+				includes/struct/init.h \
 				gnl/ft_get_next_line.h
 
 MY_LIBRARY = libft/libft.a
@@ -54,13 +61,7 @@ OBJ_DIR = obj
 MY_OBJECTS = $(addprefix $(OBJ_DIR)/,$(MY_SOURCES:%.c=%.o))
 
 $(OBJ_DIR)/%.o : %.c
-	@mkdir -p obj
-	@mkdir -p $(OBJ_DIR)
-	@mkdir -p $(OBJ_DIR)/$(SRC)
-	@mkdir -p $(OBJ_DIR)/$(PAR)
-	@mkdir -p $(OBJ_DIR)/$(STR)
-	@mkdir -p $(OBJ_DIR)/$(ERR)
-	@mkdir -p $(OBJ_DIR)/$(GNL)
+	@mkdir -p $(dir $@)
 	cc $(CFLAGS) -Iincludes -c $< -o $@
 
 all: $(NAME)
@@ -85,7 +86,7 @@ clean:
 fclean: clean
 	cd libft && make fclean
 	cd mlx_linux && make clean
-	rm -f cub3D
+	rm -f $(NAME)
 
 re: fclean all
 

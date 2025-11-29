@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:17:12 by praucq            #+#    #+#             */
-/*   Updated: 2025/11/28 14:22:49 by paboute          ###   ########.fr       */
+/*   Updated: 2025/11/29 18:14:27 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,15 +19,17 @@
 # include <stdlib.h>
 # include <sys/time.h>
 # include "../libft/libft.h"
+# include "../../mlx_linux/mlx.h"
 # include "mlx_data.h"
 # include "map.h"
+# include "init.h"
 
 typedef struct s_simu
 {
 	int			x_calc;		// Coords used for calculations only
 	int			y_calc;		//
-	int			x_view;	// location of point of view.
-	int			y_view;	//
+	double		x_view;	// location of point of view.
+	double		y_view;	//
 	double		angle;		// Where we look at.	0.0 => north	90.0 => east
 	double		dir;		// [0 ; 90 ; 180 ; 270] => [straight ; right ; back ; left]
 	int			index_x;		// case where we are before movement.
