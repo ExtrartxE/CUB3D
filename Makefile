@@ -6,7 +6,7 @@
 #    By: praucq <praucq@student.s19.be>             +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/11/04 20:12:03 by praucq           ###   ########.fr        #
+#    Updated: 2025/12/03 16:04:24 by praucq           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,10 +18,14 @@ SRC = sources
 PAR = $(SRC)/parser
 ERR = $(SRC)/error
 STR = $(SRC)/struct
+MOV = $(SRC)/move
 GNL = gnl
 
 MY_SOURCES =	$(SRC)/main.c \
 				$(SRC)/cleaner.c \
+				$(SRC)/quitter.c \
+				$(SRC)/hooks.c \
+				$(SRC)/utils.c \
 				$(SRC)/printer.c \
 				$(STR)/map.c \
 				$(PAR)/parser_map.c \
@@ -33,13 +37,21 @@ MY_SOURCES =	$(SRC)/main.c \
 				$(PAR)/map_wall_checker.c \
 				$(ERR)/error.c \
 				$(ERR)/error_textures.c \
+				$(MOV)/walking.c \
+				$(MOV)/collision.c \
+				$(MOV)/detection.c \
 				$(GNL)/ft_get_next_line.c \
 				$(GNL)/ft_get_next_line_utils.c
 
 
-MY_INCLUDES = 	includes/parser.h \
+MY_INCLUDES = 	includes/main.h \
+				includes/parser.h \
+				includes/hooks.h \
+				includes/walking.h \
+				includes/collision.h \
 				includes/error.h \
 				includes/cleaner.h \
+				includes/utils.h \
 				includes/printer.h \
 				includes/struct/map.h \
 				includes/struct/simulation.h \
@@ -61,6 +73,7 @@ $(OBJ_DIR)/%.o : %.c
 	@mkdir -p $(OBJ_DIR)/$(STR)
 	@mkdir -p $(OBJ_DIR)/$(ERR)
 	@mkdir -p $(OBJ_DIR)/$(GNL)
+	@mkdir -p $(OBJ_DIR)/$(MOV)
 	cc $(CFLAGS) -Iincludes -c $< -o $@
 
 all: $(NAME)

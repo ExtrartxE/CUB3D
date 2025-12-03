@@ -6,11 +6,11 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/24 14:55:30 by praucq            #+#    #+#             */
-/*   Updated: 2025/11/05 15:51:35 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/03 13:35:14 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/parser.h"
+#include "../../includes/main.h"
 
 /*
 Returns (1) if the cases around it are voids

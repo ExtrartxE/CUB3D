@@ -6,11 +6,11 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 19:05:17 by praucq            #+#    #+#             */
-/*   Updated: 2025/11/05 14:39:38 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/03 13:34:31 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/cleaner.h"
+#include "../includes/main.h"
 
 /*
 Free (*map)->map, the two dimension array of size [width]x[height]

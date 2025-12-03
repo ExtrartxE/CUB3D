@@ -6,12 +6,11 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:34:26 by praucq            #+#    #+#             */
-/*   Updated: 2025/11/06 09:47:05 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/03 13:34:43 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/struct/map.h"
-#include "../../includes/parser.h"
+#include "../../includes/main.h"
 
 /*
 Initializes an empty map.

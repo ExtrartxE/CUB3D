@@ -6,11 +6,11 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:15:00 by praucq            #+#    #+#             */
-/*   Updated: 2025/11/05 16:48:12 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/03 13:34:19 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/printer.h"
+#include "../includes/main.h"
 
 /*
 Print most of the information contained in the structure

@@ -6,11 +6,11 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 20:03:18 by praucq            #+#    #+#             */
-/*   Updated: 2025/11/05 15:51:04 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/03 13:34:56 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/parser.h"
+#include "../../includes/main.h"
 
 /*
 Simple cleaning and aborting process used in last_file_check()
