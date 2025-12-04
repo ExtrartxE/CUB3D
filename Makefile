@@ -6,20 +6,20 @@
 #    By: paboute <paboute@student.s19.be>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/11/29 18:46:00 by paboute          ###   ########.fr        #
+#    Updated: 2025/12/04 18:52:54 by paboute          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = cub3D
 
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra 
 
 SRC = sources
 PAR = $(SRC)/parser
 ERR = $(SRC)/error
 STR = $(SRC)/struct
 GNL = gnl
-INIT_DATA = $(SRC)/init_data
+RAYCASTING = $(SRC)/raycasting
 MLX = $(SRC)/mlx
 
 MY_SOURCES =	$(SRC)/main.c \
@@ -38,9 +38,11 @@ MY_SOURCES =	$(SRC)/main.c \
 				$(GNL)/ft_get_next_line.c \
 				$(GNL)/ft_get_next_line_utils.c \
 				$(MLX)/mlx_setup.c \
-				$(INIT_DATA)/init_data.c \
+				$(RAYCASTING)/init_state.c \
 				$(MLX)/mlx_utils.c \
-				$(MLX)/event.c
+				$(MLX)/event.c \
+				$(MLX)/keys.c \
+
 
 MY_INCLUDES = 	includes/parser.h \
 				includes/error.h \
@@ -49,12 +51,12 @@ MY_INCLUDES = 	includes/parser.h \
 				includes/struct/map.h \
 				includes/struct/simulation.h \
 				includes/struct/mlx_data.h \
-				includes/struct/init.h \
 				gnl/ft_get_next_line.h
 
 MY_LIBRARY = libft/libft.a
 
-MINILIBX_LIBRARY = mlx_linux/libmlx_Linux.a
+# mlx de mac 
+MINILIBX_LIBRARY = mlx_linux/libmlx.dylib
 
 OBJ_DIR = obj
 
@@ -67,7 +69,10 @@ $(OBJ_DIR)/%.o : %.c
 all: $(NAME)
 
 $(NAME): $(MY_LIBRARY) $(MINILIBX_LIBRARY) $(MY_OBJECTS)
-	cc $(CFLAGS) $(MY_OBJECTS) -Lmlx_linux $(MY_LIBRARY) $(MINILIBX_LIBRARY) -Imlx_linux -lXext -lX11 -lm -lz -o $(NAME)
+	cc $(CFLAGS) $(MY_OBJECTS) -Lmlx_linux $(MY_LIBRARY) $(MINILIBX_LIBRARY) -Imlx_linux \
+		-framework OpenGL -framework AppKit \
+		-Wl,-rpath,@executable_path/mlx_linux \
+		-o $(NAME)
 
 $(MY_LIBRARY):
 	cd libft && make

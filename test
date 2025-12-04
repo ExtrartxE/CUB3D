@@ -1,0 +1,421 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   event.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/30 18:26:25 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/04 19:00:08 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
+
+static void	update_player_state(t_simu *simu)
+{
+
+}
+
+/*
+Closes the window and cleans all allocated resources.
+*/
+int	close_window_hook(t_simu *simu)
+{
+	clean_all(simu);
+	exit(EXIT_SUCCESS);
+	return (0);
+}
+
+/*
+Main loop handler for updating player position and rendering.
+*/
+int	handle_keys(t_simu *simu)
+{
+	update_player_state(simu);
+	// 2. Raycasting (à coder)
+	// raycasting_render(simu); 
+	mlx_put_image_to_window(simu->mlx_data->mlx_ptr, simu->mlx_data->mlx_win, 
+							simu->mlx_data->img, 0, 0);              
+	return (0);
+}
+
+/*
+Sets up all hooks and starts the MLX game loop.
+*/
+void	start_game(t_simu *simu)
+{
+	mlx_hook(simu->mlx_data->mlx_win, 17, 0, close_window_hook, simu);
+	mlx_hook(simu->mlx_data->mlx_win, 2, 1L << 0, key_press, simu);
+	mlx_hook(simu->mlx_data->mlx_win, 3, 1L << 1, key_release, simu);
+	mlx_loop_hook(simu->mlx_data->mlx_ptr, handle_keys, simu);
+	mlx_loop(simu->mlx_data->mlx_ptr);
+}
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
+
+/*
+** Handle key press (set movement/rotation flags).
+*/
+int	key_press(int keycode, t_simu *simu)
+{
+	if (keycode == KEY_ESC)
+		close_window_hook(simu);
+	else if (keycode == KEY_W)
+		simu->mlx_data->forward = 1;
+	else if (keycode == KEY_S)
+		simu->mlx_data->back = 1;
+	else if (keycode == KEY_A)
+		simu->mlx_data->left = 1;
+	else if (keycode == KEY_D)
+		simu->mlx_data->right = 1;
+	else if (keycode == KEY_LEFT)
+		simu->mlx_data->rotate_left = 1;
+	else if (keycode == KEY_RIGHT)
+		simu->mlx_data->rotate_right = 1;
+	return (0);
+}
+
+/*
+** Handle key release (reset movement/rotation flags).
+*/
+int	key_release(int keycode, t_simu *simu)
+{
+	if (keycode == KEY_W)
+		simu->mlx_data->forward = 0;
+	else if (keycode == KEY_S)
+		simu->mlx_data->back = 0;
+	else if (keycode == KEY_A)
+		simu->mlx_data->left = 0;
+	else if (keycode == KEY_D)
+		simu->mlx_data->right = 0;
+	else if (keycode == KEY_LEFT)
+		simu->mlx_data->rotate_left = 0;
+	else if (keycode == KEY_RIGHT)
+		simu->mlx_data->rotate_right = 0;
+	return (0);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mlx_setup.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/28 16:55:45 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/04 16:49:28 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
+
+/*
+Loads a single texture into the mlx_data structure.
+*/
+void	get_texture_data(t_simu *simu, int index, char *path)
+{
+	t_img	*tex;
+
+	tex = &simu->mlx_data->textures[index];
+	tex->img = mlx_xpm_file_to_image(simu->mlx_data->mlx_ptr,
+			path, &tex->width, &tex->height);
+	if (!tex->img)
+		ft_mlx_error_clean(simu, "Error\nFailed to load texture file.\n");
+	tex->addr = (int *)mlx_get_data_addr(tex->img,
+			&tex->bits_per_pixel, &tex->line_length, &tex->endian);
+}
+
+/*
+Loads all wall textures.
+*/
+static void	load_all_textures(t_simu *simu)
+{
+	get_texture_data(simu, 0, simu->map->north);
+	get_texture_data(simu, 1, simu->map->south);
+	get_texture_data(simu, 2, simu->map->east);
+	get_texture_data(simu, 3, simu->map->west);
+}
+
+/*
+Sets mlx window dimensions within allowed min/max.
+*/
+static void	set_window_dimensions(t_data_mlx *mlx, int screen_w, int screen_h)
+{
+	if (screen_w > MAX_W)
+		mlx->width = MAX_W;
+	else if (screen_w < MIN_W)
+		mlx->width = MIN_W;
+	else
+		mlx->width = screen_w;
+	if (screen_h > MAX_H)
+		mlx->height = MAX_H;
+	else if (screen_h < MIN_H)
+		mlx->height = MIN_H;
+	else
+		mlx->height = screen_h;
+}
+
+/*
+Initializes mlx pointers, window, and main image.
+*/
+int	init_mlx_pointers_and_window(t_simu *simu)
+{
+	t_data_mlx	*mlx;
+	int			screen_w;
+	int			screen_h;
+
+	mlx = simu->mlx_data;
+	mlx->mlx_ptr = mlx_init();
+	if (!mlx->mlx_ptr)
+		ft_mlx_error_clean(simu, "Error\nProblem with mlx init\n");
+	mlx_get_screen_size(mlx->mlx_ptr, &screen_w, &screen_h);
+	set_window_dimensions(mlx, screen_w, screen_h);
+	mlx->img = mlx_new_image(mlx->mlx_ptr, mlx->width, mlx->height);
+	if (!mlx->img)
+		ft_mlx_error_clean(simu, "Error\nImage creation failed\n");
+	mlx->addr = (int *)mlx_get_data_addr(mlx->img,
+			&mlx->bits_per_pixel, &mlx->line_length, &mlx->endian);
+	mlx->mlx_win = mlx_new_window(mlx->mlx_ptr, mlx->width,
+			mlx->height, "cub3D");
+	if (!mlx->mlx_win)
+		ft_mlx_error_clean(simu, "Error\nWindow creation failed\n");
+	return (0);
+}
+
+/*
+Initializes mlx and loads all textures.
+*/
+int	init_mlx(t_simu *simu)
+{
+	init_mlx_pointers_and_window(simu);
+	load_all_textures(simu);
+	return (0);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mlx_utils.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/28 18:01:46 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/04 16:49:35 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cleaner.h"
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
+
+/*
+Destroys MLX images and window, then frees the t_data_mlx structure.
+*/
+void	mlx_data_cleaner(t_data_mlx **mlx_data)
+{
+	int	i;
+
+	if (!mlx_data || !*mlx_data)
+		return ;
+	i = -1;
+	while (++i < 4)
+	{
+		if ((*mlx_data)->textures[i].img)
+			mlx_destroy_image((*mlx_data)->mlx_ptr,
+				(*mlx_data)->textures[i].img);
+	}
+	if ((*mlx_data)->img)
+		mlx_destroy_image((*mlx_data)->mlx_ptr, (*mlx_data)->img);
+	if ((*mlx_data)->mlx_win)
+		mlx_destroy_window((*mlx_data)->mlx_ptr, (*mlx_data)->mlx_win);
+	free(*mlx_data);
+	*mlx_data = NULL;
+}
+
+/*
+Global cleaning function. Calls all necessary sub-cleaners for MLX and map data.
+*/
+void	clean_all(t_simu *simu)
+{
+	if (!simu)
+		return ;
+	if (simu->mlx_data)
+		mlx_data_cleaner(&simu->mlx_data);
+	if (simu->map)
+		map_cleaner(&simu->map);
+}
+
+/*
+Handles errors by cleaning all allocated memory and exiting the program.
+*/
+void	ft_mlx_error_clean(t_simu *simu, char *msg)
+{
+	clean_all(simu);
+	ft_putstr_fd(msg, 2);
+	exit(EXIT_FAILURE);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_state.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/30 19:29:10 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/04 19:10:44 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
+#include <math.h>
+
+#define FOV_FACTOR 0.66
+
+/*
+** Convert degrees to radians.
+*/
+static double	deg_to_rad(double angle)
+{
+	return (angle * M_PI / 180.0);
+}
+
+/*
+** Compute initial angle from map char and replace it by '0'.
+*/
+static double	get_player_angle_and_clean(t_simu *simu)
+{
+	char	start_char;
+	double	angle;
+
+	angle = 0.0;
+	start_char = simu->map->map[simu->map->start_x][simu->map->start_y];
+	if (start_char == 'E')
+		angle = 0.0;
+	else if (start_char == 'N')
+		angle = 90.0;
+	else if (start_char == 'W')
+		angle = 180.0;
+	else if (start_char == 'S')
+		angle = 270.0;
+	else
+		ft_mlx_error_clean(simu, "Error\nPlayer starting orientation\n");
+	simu->map->map[simu->map->start_x][simu->map->start_y] = '0';
+	return (angle);
+}
+
+/*
+** Allocate and initialize mlx structure.
+*/
+void	init_data_mlx(t_simu *simu)
+{
+	t_data_mlx	*mlx;
+
+	mlx = (t_data_mlx *)ft_calloc(1, sizeof(t_data_mlx));
+	if (!mlx)
+		ft_mlx_error_clean(simu,
+			"Error\nAllocation de la structure MLX échouée.\n");
+	mlx->width = MIN_W;
+	mlx->height = MIN_H;
+	simu->mlx_data = mlx;
+}
+
+/*
+** Initialize simu struct.
+*/
+void	init_simu_state(t_simu *simu)
+{
+	simu->map = NULL;
+	simu->mlx_data = NULL;
+	simu->x_view = 0.0;
+	simu->y_view = 0.0;
+	simu->dir_x = 0.0;
+	simu->dir_y = 0.0;
+	simu->plane_x = 0.0;
+	simu->plane_y = 0.0;
+	simu->angle = 0.0;
+	simu->dir = 0.0;
+	simu->x_calc = 0;
+	simu->y_calc = 0;
+	simu->index_x = -1;
+	simu->index_y = -1;
+	simu->wall_size = 0.0;
+	simu->char_size = 0.0;
+	simu->coll_radius = 0.0;
+}
+
+/*
+** Compute initial position, direction and camera plane.
+*/
+void	init_player_state(t_simu *simu)
+{
+	double	rad_angle;
+
+	simu->x_view = (double)simu->map->start_x + 0.5;
+	simu->y_view = (double)simu->map->start_y + 0.5;
+	simu->angle = get_player_angle_and_clean(simu);
+	rad_angle = deg_to_rad(simu->angle);
+	simu->dir_x = cos(rad_angle);
+	simu->dir_y = sin(rad_angle);
+	simu->plane_x = sin(rad_angle) * FOV_FACTOR;
+	simu->plane_y = -cos(rad_angle) * FOV_FACTOR;
+	simu->movespeed = 0.08;
+	simu->rotspeed = 0.04;
+	simu->wall_size = 1.0;
+	simu->char_size = 0.5;
+	simu->coll_radius = 0.25;
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/22 14:21:01 by praucq            #+#    #+#             */
+/*   Updated: 2025/12/04 19:04:14 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../includes/parser.h"
+#include "../includes/printer.h"
+#include "../includes/struct/simulation.h"
+
+/*
+Simply check if the file given by the path can be opened.
+If it can, returns the file descriptor 'fd'
+Otherwise, calls error_fd(),
+	which will in turn print an error msg and abort the program.
+*/
+static	int	check_file_path_validity(char *path)
+{
+	int	pl;
+	int	fd;
+
+	pl = ft_strlen(path);
+	if (pl < 4 || path[pl - 4] != '.' || path[pl - 3] != 'c'
+		|| path[pl - 2] != 'u' || path[pl - 1] != 'b')
+		error_msg("Error\nNot a '.cub' file.\n");
+	fd = open(path, O_RDONLY);
+	if (fd == -1)
+		error_fd();
+	return (fd);
+}
+
+int	main(int ac, char **av)
+{
+	int		fd;
+	t_simu	simu;
+
+	if (ac != 2)
+		error_msg("Error\nProgram usage : ./cub3d <filename.cub>\n");
+	init_simu_state(&simu);
+	fd = check_file_path_validity(av[1]);
+	simu.map = texture_and_validity_parser(fd);
+	init_data_mlx(&simu);
+	init_mlx(&simu);
+	init_player_state(&simu);
+	start_game(&simu);
+	return (0);
+}

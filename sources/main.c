@@ -6,12 +6,13 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:21:01 by praucq            #+#    #+#             */
-/*   Updated: 2025/11/29 18:09:48 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/04 19:04:14 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/parser.h"
 #include "../includes/printer.h"
+#include "../includes/struct/simulation.h"
 
 /*
 Simply check if the file given by the path can be opened.

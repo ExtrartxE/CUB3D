@@ -6,56 +6,57 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/28 18:01:46 by paboute           #+#    #+#             */
-/*   Updated: 2025/11/28 18:35:44 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/04 16:49:35 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-# include "../../includes/cleaner.h"
-# include "../../includes/struct/simulation.h"
+#include "../../includes/cleaner.h"
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
 
 /*
 Destroys MLX images and window, then frees the t_data_mlx structure.
 */
-void    mlx_data_cleaner(t_data_mlx **mlx_data)
+void	mlx_data_cleaner(t_data_mlx **mlx_data)
 {
-    int i;
+	int	i;
 
-    if (!mlx_data || !*mlx_data)
-        return ;
-    i = -1;
-    while (++i < 4)
-    {
-        if ((*mlx_data)->textures[i].img)
-            mlx_destroy_image((*mlx_data)->mlx_ptr, (*mlx_data)->textures[i].img);
-    }
-    if ((*mlx_data)->img)
-        mlx_destroy_image((*mlx_data)->mlx_ptr, (*mlx_data)->img);
-    if ((*mlx_data)->mlx_win)
-        mlx_destroy_window((*mlx_data)->mlx_ptr, (*mlx_data)->mlx_win);
-    free(*mlx_data);
-    *mlx_data = NULL;
+	if (!mlx_data || !*mlx_data)
+		return ;
+	i = -1;
+	while (++i < 4)
+	{
+		if ((*mlx_data)->textures[i].img)
+			mlx_destroy_image((*mlx_data)->mlx_ptr,
+				(*mlx_data)->textures[i].img);
+	}
+	if ((*mlx_data)->img)
+		mlx_destroy_image((*mlx_data)->mlx_ptr, (*mlx_data)->img);
+	if ((*mlx_data)->mlx_win)
+		mlx_destroy_window((*mlx_data)->mlx_ptr, (*mlx_data)->mlx_win);
+	free(*mlx_data);
+	*mlx_data = NULL;
 }
 
 /*
 Global cleaning function. Calls all necessary sub-cleaners for MLX and map data.
 */
-void    clean_all(t_simu *simu)
+void	clean_all(t_simu *simu)
 {
-    if (!simu)
-        return ;
-
-    if (simu->mlx_data)
-        mlx_data_cleaner(&simu->mlx_data);
-    if (simu->map)
-        map_cleaner(&simu->map);
+	if (!simu)
+		return ;
+	if (simu->mlx_data)
+		mlx_data_cleaner(&simu->mlx_data);
+	if (simu->map)
+		map_cleaner(&simu->map);
 }
 
 /*
 Handles errors by cleaning all allocated memory and exiting the program.
 */
-void    ft_mlx_error_clean(t_simu *simu, char *msg)
+void	ft_mlx_error_clean(t_simu *simu, char *msg)
 {
-    clean_all(simu); 
-    ft_putstr_fd(msg, 2);
-    exit(EXIT_FAILURE);
+	clean_all(simu);
+	ft_putstr_fd(msg, 2);
+	exit(EXIT_FAILURE);
 }
