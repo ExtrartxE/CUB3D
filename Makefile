@@ -3,16 +3,16 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: praucq <praucq@student.s19.be>             +#+  +:+       +#+         #
+#    By: paboute <paboute@student.s19.be>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/12/03 16:04:24 by praucq           ###   ########.fr        #
+#    Updated: 2025/12/04 21:13:57 by paboute          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = cub3D
 
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra 
 
 SRC = sources
 PAR = $(SRC)/parser
@@ -20,6 +20,8 @@ ERR = $(SRC)/error
 STR = $(SRC)/struct
 MOV = $(SRC)/move
 GNL = gnl
+RAYCASTING = $(SRC)/raycasting
+MLX = $(SRC)/mlx
 
 MY_SOURCES =	$(SRC)/main.c \
 				$(SRC)/cleaner.c \
@@ -41,7 +43,12 @@ MY_SOURCES =	$(SRC)/main.c \
 				$(MOV)/collision.c \
 				$(MOV)/detection.c \
 				$(GNL)/ft_get_next_line.c \
-				$(GNL)/ft_get_next_line_utils.c
+				$(GNL)/ft_get_next_line_utils.c \
+				$(MLX)/mlx_setup.c \
+				$(RAYCASTING)/init_state.c \
+				$(MLX)/mlx_utils.c \
+				$(MLX)/event.c \
+				$(MLX)/keys.c \
 
 
 MY_INCLUDES = 	includes/main.h \
@@ -55,11 +62,13 @@ MY_INCLUDES = 	includes/main.h \
 				includes/printer.h \
 				includes/struct/map.h \
 				includes/struct/simulation.h \
+				includes/struct/mlx_data.h \
 				gnl/ft_get_next_line.h
 
 MY_LIBRARY = libft/libft.a
 
-MINILIBX_LIBRARY = mlx_linux/libmlx_Linux.a
+# mlx de mac 
+MINILIBX_LIBRARY = mlx_linux/libmlx.dylib
 
 OBJ_DIR = obj
 
@@ -79,7 +88,10 @@ $(OBJ_DIR)/%.o : %.c
 all: $(NAME)
 
 $(NAME): $(MY_LIBRARY) $(MINILIBX_LIBRARY) $(MY_OBJECTS)
-	cc $(CFLAGS) $(MY_OBJECTS) -Lmlx_linux $(MY_LIBRARY) $(MINILIBX_LIBRARY) -Imlx_linux -lXext -lX11 -lm -lz -o $(NAME)
+	cc $(CFLAGS) $(MY_OBJECTS) -Lmlx_linux $(MY_LIBRARY) $(MINILIBX_LIBRARY) -Imlx_linux \
+		-framework OpenGL -framework AppKit \
+		-Wl,-rpath,@executable_path/mlx_linux \
+		-o $(NAME)
 
 $(MY_LIBRARY):
 	cd libft && make
@@ -98,7 +110,7 @@ clean:
 fclean: clean
 	cd libft && make fclean
 	cd mlx_linux && make clean
-	rm -f cub3D
+	rm -f $(NAME)
 
 re: fclean all
 
