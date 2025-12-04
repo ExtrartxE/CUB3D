@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:17:12 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/04 21:13:40 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/04 21:25:11 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <stdio.h>
 # include <stdlib.h>
 # include <sys/time.h>
-//# include "../../mlx_linux/mlx_int.h"
+# include "../../mlx_linux/mlx.h"
 
 # include "../libft/libft.h"
 # include "../../mlx_linux/mlx.h"
