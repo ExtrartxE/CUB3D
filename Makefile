@@ -6,7 +6,7 @@
 #    By: paboute <paboute@student.s19.be>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/12/04 21:13:57 by paboute          ###   ########.fr        #
+#    Updated: 2025/12/05 04:12:42 by paboute          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,11 +44,12 @@ MY_SOURCES =	$(SRC)/main.c \
 				$(MOV)/detection.c \
 				$(GNL)/ft_get_next_line.c \
 				$(GNL)/ft_get_next_line_utils.c \
-				$(MLX)/mlx_setup.c \
 				$(RAYCASTING)/init_state.c \
 				$(MLX)/mlx_utils.c \
 				$(MLX)/event.c \
 				$(MLX)/keys.c \
+				$(MLX)/mlx_setup.c
+
 
 
 MY_INCLUDES = 	includes/main.h \
@@ -83,6 +84,10 @@ $(OBJ_DIR)/%.o : %.c
 	@mkdir -p $(OBJ_DIR)/$(ERR)
 	@mkdir -p $(OBJ_DIR)/$(GNL)
 	@mkdir -p $(OBJ_DIR)/$(MOV)
+	@mkdir -p $(OBJ_DIR)/$(MLX)
+	@mkdir -p $(OBJ_DIR)/$(RAYCASTING)
+
+
 	cc $(CFLAGS) -Iincludes -c $< -o $@
 
 all: $(NAME)
