@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 13:29:36 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 16:02:38 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/05 04:04:16 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@
 
 # include "struct/map.h"
 # include "struct/simulation.h"
-
+# include "struct/mlx_data.h"
 # include "parser.h"
 
 # include "hooks.h"
