@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleaner.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 18:43:49 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 13:58:16 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/05 04:17:52 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@
 # include <sys/time.h>
 # include "../libft/libft.h"
 # include "../gnl/ft_get_next_line.h"
+
+typedef struct s_simu	t_simu;
 
 # include "struct/map.h"
 
