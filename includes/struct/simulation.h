@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:17:12 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/04 21:25:11 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/05 03:48:39 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,27 +48,6 @@ typedef struct s_ray
 	int		draw_end;
 	int		x;
 }				t_ray;
-
-
-typedef struct s_data_mlx
-{
-	void	*mlx_ptr;
-	void	*mlx_win;
-	void	*img;
-	int		*addr;
-	int		bit_per_pixel;
-	int		line_length;
-	int		endian;
-	t_img	textures[4];
-	int		forward;
-	int		back;
-	int		left;
-	int		right;
-	int		rotate_left;
-	int		rotate_right;
-	int		width;
-	int		height;
-}	t_data_mlx;
 
 typedef struct s_simu
 {
