@@ -6,7 +6,7 @@
 #    By: paboute <paboute@student.s19.be>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/12/05 04:12:42 by paboute          ###   ########.fr        #
+#    Updated: 2025/12/05 04:23:02 by paboute          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -93,10 +93,7 @@ $(OBJ_DIR)/%.o : %.c
 all: $(NAME)
 
 $(NAME): $(MY_LIBRARY) $(MINILIBX_LIBRARY) $(MY_OBJECTS)
-	cc $(CFLAGS) $(MY_OBJECTS) -Lmlx_linux $(MY_LIBRARY) $(MINILIBX_LIBRARY) -Imlx_linux \
-		-framework OpenGL -framework AppKit \
-		-Wl,-rpath,@executable_path/mlx_linux \
-		-o $(NAME)
+	cc $(CFLAGS) $(MY_OBJECTS) -Lmlx_linux -lXext -lX11 -lm $(MY_LIBRARY) $(MINILIBX_LIBRARY) -o $(NAME)
 
 $(MY_LIBRARY):
 	cd libft && make
