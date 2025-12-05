@@ -6,13 +6,13 @@
 #    By: paboute <paboute@student.s19.be>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/12/05 04:23:02 by paboute          ###   ########.fr        #
+#    Updated: 2025/12/05 04:29:47 by paboute          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = cub3D
 
-CFLAGS = -Wall -Wextra 
+CFLAGS = -Wall -Wextra
 
 SRC = sources
 PAR = $(SRC)/parser
@@ -50,9 +50,7 @@ MY_SOURCES =	$(SRC)/main.c \
 				$(MLX)/keys.c \
 				$(MLX)/mlx_setup.c
 
-
-
-MY_INCLUDES = 	includes/main.h \
+MY_INCLUDES =	includes/main.h \
 				includes/parser.h \
 				includes/hooks.h \
 				includes/walking.h \
@@ -67,16 +65,12 @@ MY_INCLUDES = 	includes/main.h \
 				gnl/ft_get_next_line.h
 
 MY_LIBRARY = libft/libft.a
-
-# mlx de mac 
-MINILIBX_LIBRARY = mlx_linux/libmlx.dylib
+MINILIBX_LIBRARY = mlx_linux/libmlx.a
 
 OBJ_DIR = obj
-
 MY_OBJECTS = $(addprefix $(OBJ_DIR)/,$(MY_SOURCES:%.c=%.o))
 
 $(OBJ_DIR)/%.o : %.c
-	@mkdir -p obj
 	@mkdir -p $(OBJ_DIR)
 	@mkdir -p $(OBJ_DIR)/$(SRC)
 	@mkdir -p $(OBJ_DIR)/$(PAR)
@@ -86,21 +80,20 @@ $(OBJ_DIR)/%.o : %.c
 	@mkdir -p $(OBJ_DIR)/$(MOV)
 	@mkdir -p $(OBJ_DIR)/$(MLX)
 	@mkdir -p $(OBJ_DIR)/$(RAYCASTING)
-
-
 	cc $(CFLAGS) -Iincludes -c $< -o $@
 
 all: $(NAME)
 
 $(NAME): $(MY_LIBRARY) $(MINILIBX_LIBRARY) $(MY_OBJECTS)
-	cc $(CFLAGS) $(MY_OBJECTS) -Lmlx_linux -lXext -lX11 -lm $(MY_LIBRARY) $(MINILIBX_LIBRARY) -o $(NAME)
+	cc $(CFLAGS) $(MY_OBJECTS) $(MY_LIBRARY) \
+		-Lmlx_linux -lmlx -lXext -lX11 -lm -o $(NAME)
 
 $(MY_LIBRARY):
 	cd libft && make
 
 $(MINILIBX_LIBRARY):
 	cd mlx_linux && make
-	
+
 library:
 	cd libft && make && make clean
 
@@ -116,4 +109,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re library
