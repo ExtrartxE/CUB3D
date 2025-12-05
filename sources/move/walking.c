@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   walking.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 13:17:21 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 18:38:29 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/05 04:07:07 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,9 @@ which remains to be determined while testing.
 */
 int	moving(t_simu *simu)
 {
-	if (simu->mlx->rotate_left)
+	if (simu->mlx_data->rotate_left)
 		simu->angle = modulo_pi(simu->angle - 0.00390625);
-	if (simu->mlx->rotate_right)
+	if (simu->mlx_data->rotate_right)
 		simu->angle = modulo_pi(simu->angle + 0.00390625);
 	if (simu->angle < 0.00390625 || simu->angle > 3.13768638)
 		simu->angle = 0;
@@ -61,8 +61,8 @@ int	moving(t_simu *simu)
 		simu->angle = 3.141592653589793 / 2;
 	else if (simu->angle > 2.35228823 && simu->angle < 2.36010073)
 		simu->angle = 3.141592653589793 * 3 / 4;
-	if (simu->mlx->forward || simu->mlx->back
-		|| simu->mlx->left || simu->mlx->right)
+	if (simu->mlx_data->forward || simu->mlx_data->back
+		|| simu->mlx_data->left || simu->mlx_data->right)
 		walking(simu, modulo_pi(simu->dir + simu->angle), 1);
 	return (0);
 }
