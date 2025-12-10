@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 13:29:36 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/10 15:10:04 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/10 16:11:34 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@
 # include "struct/mlx_data.h"
 # include "parser.h"
 
-# include "hooks.h"
 # include "walking.h"
 # include "collision.h"
 
