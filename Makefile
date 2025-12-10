@@ -6,7 +6,7 @@
 #    By: paboute <paboute@student.s19.be>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/12/10 16:09:36 by paboute          ###   ########.fr        #
+#    Updated: 2025/12/10 16:10:31 by paboute          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -64,7 +64,6 @@ MY_INCLUDES =	includes/main.h \
 				includes/struct/simulation.h \
 				includes/struct/mlx_data.h \
 				includes/struct/raycasting.h \
-
 				gnl/ft_get_next_line.h
 
 MY_LIBRARY = libft/libft.a
