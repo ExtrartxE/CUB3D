@@ -1,0 +1,701 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   event.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/30 18:26:25 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/10 16:18:33 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
+#include "../../includes/struct/raycasting.h"
+
+/*
+Closes the window and cleans all allocated resources.
+*/
+int	close_window_hook(t_simu *simu)
+{
+	clean_all(simu);
+	exit(EXIT_SUCCESS);
+	return (0);
+}
+
+/*
+Main loop handler for updating player position and rendering.
+*/
+int	handle_keys(t_simu *simu)
+{
+	int	x;
+
+	update_player_state(simu);
+	x = 0;
+	while (x < simu->mlx_data->width)
+	{
+		raycasting_init_step(simu, x);
+		calculate_step_and_sidedist(simu);
+		perform_dda(simu);
+		calculate_projection(simu);
+		render_wall_column(simu, x);
+		x++;
+	}
+	mlx_put_image_to_window(simu->mlx_data->mlx_ptr,
+		simu->mlx_data->mlx_win, simu->mlx_data->img, 0, 0);
+	return (0);
+}
+
+/*
+Sets up all hooks and starts the MLX game loop.
+*/
+void	start_game(t_simu *simu)
+{
+	mlx_hook(simu->mlx_data->mlx_win, 17, 0, close_window_hook, simu);
+	mlx_hook(simu->mlx_data->mlx_win, 2, 1L << 0, key_press, simu);
+	mlx_hook(simu->mlx_data->mlx_win, 3, 1L << 1, key_release, simu);
+	mlx_loop_hook(simu->mlx_data->mlx_ptr, handle_keys, simu);
+	mlx_loop(simu->mlx_data->mlx_ptr);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   keys.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/10 15:03:53 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/10 15:04:26 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
+
+/*Handle key press (set movement/rotation flags).*/
+int	key_press(int keycode, t_simu *simu)
+{
+	if (keycode == KEY_ESC)
+		close_window_hook(simu);
+	else if (keycode == KEY_W)
+		simu->mlx_data->forward = 1;
+	else if (keycode == KEY_S)
+		simu->mlx_data->back = 1;
+	else if (keycode == KEY_A)
+		simu->mlx_data->left = 1;
+	else if (keycode == KEY_D)
+		simu->mlx_data->right = 1;
+	else if (keycode == KEY_LEFT)
+		simu->mlx_data->rotate_left = 1;
+	else if (keycode == KEY_RIGHT)
+		simu->mlx_data->rotate_right = 1;
+	return (0);
+}
+
+/*Handle key release (reset movement/rotation flags).*/
+int	key_release(int keycode, t_simu *simu)
+{
+	if (keycode == KEY_W)
+		simu->mlx_data->forward = 0;
+	else if (keycode == KEY_S)
+		simu->mlx_data->back = 0;
+	else if (keycode == KEY_A)
+		simu->mlx_data->left = 0;
+	else if (keycode == KEY_D)
+		simu->mlx_data->right = 0;
+	else if (keycode == KEY_LEFT)
+		simu->mlx_data->rotate_left = 0;
+	else if (keycode == KEY_RIGHT)
+		simu->mlx_data->rotate_right = 0;
+	return (0);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mlx_setup.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/28 16:55:45 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/04 16:49:28 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
+
+/*
+Loads a single texture into the mlx_data structure.
+*/
+void	get_texture_data(t_simu *simu, int index, char *path)
+{
+	t_img	*tex;
+
+	tex = &simu->mlx_data->textures[index];
+	tex->img = mlx_xpm_file_to_image(simu->mlx_data->mlx_ptr,
+			path, &tex->width, &tex->height);
+	if (!tex->img)
+		ft_mlx_error_clean(simu, "Error\nFailed to load texture file.\n");
+	tex->addr = (int *)mlx_get_data_addr(tex->img,
+			&tex->bits_per_pixel, &tex->line_length, &tex->endian);
+}
+
+/*
+Loads all wall textures.
+*/
+static void	load_all_textures(t_simu *simu)
+{
+	get_texture_data(simu, 0, simu->map->north);
+	get_texture_data(simu, 1, simu->map->south);
+	get_texture_data(simu, 2, simu->map->east);
+	get_texture_data(simu, 3, simu->map->west);
+}
+
+/*
+Sets mlx window dimensions within allowed min/max.
+*/
+static void	set_window_dimensions(t_data_mlx *mlx, int screen_w, int screen_h)
+{
+	if (screen_w > MAX_W)
+		mlx->width = MAX_W;
+	else if (screen_w < MIN_W)
+		mlx->width = MIN_W;
+	else
+		mlx->width = screen_w;
+	if (screen_h > MAX_H)
+		mlx->height = MAX_H;
+	else if (screen_h < MIN_H)
+		mlx->height = MIN_H;
+	else
+		mlx->height = screen_h;
+}
+
+/*
+Initializes mlx pointers, window, and main image.
+*/
+int	init_mlx_pointers_and_window(t_simu *simu)
+{
+	t_data_mlx	*mlx;
+	int			screen_w;
+	int			screen_h;
+
+	mlx = simu->mlx_data;
+	mlx->mlx_ptr = mlx_init();
+	if (!mlx->mlx_ptr)
+		ft_mlx_error_clean(simu, "Error\nProblem with mlx init\n");
+	mlx_get_screen_size(mlx->mlx_ptr, &screen_w, &screen_h);
+	set_window_dimensions(mlx, screen_w, screen_h);
+	mlx->img = mlx_new_image(mlx->mlx_ptr, mlx->width, mlx->height);
+	if (!mlx->img)
+		ft_mlx_error_clean(simu, "Error\nImage creation failed\n");
+	mlx->addr = (int *)mlx_get_data_addr(mlx->img,
+			&mlx->bits_per_pixel, &mlx->line_length, &mlx->endian);
+	mlx->mlx_win = mlx_new_window(mlx->mlx_ptr, mlx->width,
+			mlx->height, "cub3D");
+	if (!mlx->mlx_win)
+		ft_mlx_error_clean(simu, "Error\nWindow creation failed\n");
+	return (0);
+}
+
+/*
+Initializes mlx and loads all textures.
+*/
+int	init_mlx(t_simu *simu)
+{
+	init_mlx_pointers_and_window(simu);
+	load_all_textures(simu);
+	return (0);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   mlx_utils.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/28 18:01:46 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/10 15:03:31 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cleaner.h"
+#include "../../includes/struct/simulation.h"
+#include "../../includes/struct/mlx_data.h"
+
+void	mlx_data_cleaner(t_data_mlx **mlx_data)
+{
+	int	i;
+
+	if (!mlx_data || !*mlx_data || !(*mlx_data)->mlx_ptr)
+		return ;
+	i = -1;
+	while (++i < 4)
+	{
+		if ((*mlx_data)->textures[i].img)
+			mlx_destroy_image((*mlx_data)->mlx_ptr,
+				(*mlx_data)->textures[i].img);
+	}
+	if ((*mlx_data)->img)
+		mlx_destroy_image((*mlx_data)->mlx_ptr, (*mlx_data)->img);
+	if ((*mlx_data)->mlx_win)
+	{
+		mlx_clear_window((*mlx_data)->mlx_ptr, (*mlx_data)->mlx_win);
+		mlx_destroy_window((*mlx_data)->mlx_ptr, (*mlx_data)->mlx_win);
+	}
+	mlx_destroy_display((*mlx_data)->mlx_ptr);
+	free(*mlx_data);
+	*mlx_data = NULL;
+}
+
+/*
+Global cleaning function. Calls all necessary sub-cleaners for MLX and map data.
+*/
+void	clean_all(t_simu *simu)
+{
+	if (!simu)
+		return ;
+	if (simu->mlx_data)
+		mlx_data_cleaner(&simu->mlx_data);
+	if (simu->map)
+		map_cleaner(&simu->map);
+}
+
+/*
+Handles errors by cleaning all allocated memory and exiting the program.
+*/
+void	ft_mlx_error_clean(t_simu *simu, char *msg)
+{
+	clean_all(simu);
+	ft_putstr_fd(msg, 2);
+	exit(EXIT_FAILURE);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_state.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/30 19:29:10 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/10 14:51:20 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/raycasting.h"
+
+/*Compute initial angle (in radians) from map char and replace it by '0'.*/
+static double	get_player_angle_and_clean(t_simu *simu)
+{
+	char	start_char;
+	double	angle;
+
+	angle = 0.0;
+	start_char = simu->map->map
+	[simu->map->start_x][simu->map->start_y];
+	if (start_char == 'E')
+		angle = 0.0;
+	else if (start_char == 'N')
+		angle = PI / 2.0;
+	else if (start_char == 'W')
+		angle = PI;
+	else if (start_char == 'S')
+		angle = 3.0 * PI / 2.0;
+	else
+		ft_mlx_error_clean(simu, "Error\nPlayer starting orientation\n");
+	simu->map->map[simu->map->start_x][simu->map->start_y] = '0';
+	return (angle);
+}
+
+/* Allocate and initialize mlx structure.*/
+void	init_data_mlx(t_simu *simu)
+{
+	t_data_mlx	*mlx;
+
+	mlx = (t_data_mlx *)ft_calloc(1, sizeof(t_data_mlx));
+	if (!mlx)
+		ft_mlx_error_clean(simu,
+			"Error\nAllocation de la structure MLX échouée.\n");
+	mlx->width = MIN_W;
+	mlx->height = MIN_H;
+	simu->mlx_data = mlx;
+}
+
+/*Initialize simu struct.*/
+void	init_simu_state(t_simu *simu)
+{
+	simu->map = NULL;
+	simu->mlx_data = NULL;
+	simu->x_view = 0.0;
+	simu->y_view = 0.0;
+	simu->dir_x = 0.0;
+	simu->dir_y = 0.0;
+	simu->plane_x = 0.0;
+	simu->plane_y = 0.0;
+	simu->angle = 0.0;
+	simu->dir = 0.0;
+	simu->x_calc = 0;
+	simu->y_calc = 0;
+	simu->index_x = -1;
+	simu->index_y = -1;
+	simu->wall_size = 0.0;
+	simu->char_size = 0.0;
+	simu->coll_radius = 0.0;
+}
+
+/* Compute initial position, direction and camera plane.*/
+void	init_player_state(t_simu *simu)
+{
+	simu->x_view = (double)simu->map->start_x + 0.5;
+	simu->y_view = (double)simu->map->start_y + 0.5;
+	simu->angle = get_player_angle_and_clean(simu);
+	simu->dir_x = cos(simu->angle);
+	simu->dir_y = sin(simu->angle);
+	simu->plane_x = sin(simu->angle) * FOV_FACTOR;
+	simu->plane_y = -cos(simu->angle) * FOV_FACTOR;
+	simu->movespeed = 0.08;
+	simu->rotspeed = 0.04;
+	simu->wall_size = 1.0;
+	simu->char_size = 0.5;
+	simu->coll_radius = 0.25;
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   raycasting_move.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/08 13:40:00 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/08 17:22:13 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/raycasting.h"
+
+/*
+** Handles player rotation by updating the direction and camera
+** plane vectors.
+*/
+static void	handle_rotation(t_simu *simu)
+{
+	double	old_dir_x;
+	double	old_plane_x;
+	double	rot_speed;
+
+	if (simu->mlx_data->rotate_left)
+		rot_speed = simu->rotspeed;
+	else if (simu->mlx_data->rotate_right)
+		rot_speed = -simu->rotspeed;
+	else
+		return ;
+	rot_speed *= 1.0;
+	old_dir_x = simu->dir_x;
+	old_plane_x = simu->plane_x;
+	simu->dir_x = simu->dir_x * cos(rot_speed)
+		- simu->dir_y * sin(rot_speed);
+	simu->dir_y = old_dir_x * sin(rot_speed)
+		+ simu->dir_y * cos(rot_speed);
+	simu->plane_x = simu->plane_x * cos(rot_speed)
+		- simu->plane_y * sin(rot_speed);
+	simu->plane_y = old_plane_x * sin(rot_speed)
+		+ simu->plane_y * cos(rot_speed);
+}
+
+/*
+** Handles forward/backward movement with collision check.
+*/
+static void	handle_forward_back(t_simu *simu)
+{
+	double	ms;
+
+	ms = simu->movespeed;
+	if (simu->mlx_data->forward == 1)
+	{
+		if (simu->map->map[(int)(simu->x_view + simu->dir_x * ms * 2)]
+			[(int)simu->y_view] == '0')
+			simu->x_view += simu->dir_x * ms;
+		if (simu->map->map[(int)simu->x_view]
+			[(int)(simu->y_view + simu->dir_y * ms * 2)] == '0')
+			simu->y_view += simu->dir_y * ms;
+	}
+	if (simu->mlx_data->back == 1)
+	{
+		if (simu->map->map[(int)(simu->x_view - simu->dir_x * ms * 2)]
+			[(int)simu->y_view] == '0')
+			simu->x_view -= simu->dir_x * ms;
+		if (simu->map->map[(int)simu->x_view]
+			[(int)(simu->y_view - simu->dir_y * ms * 2)] == '0')
+			simu->y_view -= simu->dir_y * ms;
+	}
+}
+
+/*
+** Handles left/right strafing with collision check.
+*/
+static void	handle_strafe(t_simu *simu)
+{
+	double	ms;
+
+	ms = simu->movespeed;
+	if (simu->mlx_data->right == 1)
+	{
+		if (simu->map->map[(int)(simu->x_view + simu->dir_y * ms * 2)]
+			[(int)simu->y_view] == '0')
+			simu->x_view += simu->dir_y * ms;
+		if (simu->map->map[(int)simu->x_view]
+			[(int)(simu->y_view - simu->dir_x * ms * 2)] == '0')
+			simu->y_view -= simu->dir_x * ms;
+	}
+	if (simu->mlx_data->left == 1)
+	{
+		if (simu->map->map[(int)(simu->x_view - simu->dir_y * ms * 2)]
+			[(int)simu->y_view] == '0')
+			simu->x_view -= simu->dir_y * ms;
+		if (simu->map->map[(int)simu->x_view]
+			[(int)(simu->y_view + simu->dir_x * ms * 2)] == '0')
+			simu->y_view += simu->dir_x * ms;
+	}
+}
+
+/*
+** Master movement update function.
+*/
+void	update_player_state(t_simu *simu)
+{
+	handle_forward_back(simu);
+	handle_strafe(simu);
+	handle_rotation(simu);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   raycasting_utils.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/08 12:56:55 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/10 15:00:53 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/raycasting.h"
+
+void	put_pixel_to_image(t_simu *simu, int x, int y, int color)
+{
+	if (x >= 0 && x < simu->mlx_data->width && y >= 0
+		&& y < simu->mlx_data->height)
+		simu->mlx_data->addr[y * simu->mlx_data->width + x] = color;
+}
+
+void	calculate_projection(t_simu *simu)
+{
+	if (simu->ray.side == 0)
+		simu->ray.perpwalldist = ((double)simu->ray.map_x
+				- simu->x_view + (1 - simu->ray.step_x) / 2.0)
+			/ simu->ray.raydir_x;
+	else
+		simu->ray.perpwalldist = ((double)simu->ray.map_y
+				- simu->y_view + (1 - simu->ray.step_y) / 2.0)
+			/ simu->ray.raydir_y;
+	simu->ray.line_height = (int)(simu->mlx_data->height
+			/ simu->ray.perpwalldist);
+	simu->ray.draw_start = -simu->ray.line_height / 2
+		+ simu->mlx_data->height / 2;
+	if (simu->ray.draw_start < 0)
+		simu->ray.draw_start = 0;
+	simu->ray.draw_end = simu->ray.line_height / 2
+		+ simu->mlx_data->height / 2;
+	if (simu->ray.draw_end >= simu->mlx_data->height)
+		simu->ray.draw_end = simu->mlx_data->height - 1;
+}
+
+void	perform_dda(t_simu *simu)
+{
+	simu->ray.hit = 0;
+	while (simu->ray.hit == 0)
+	{
+		if (simu->ray.sidedist_x < simu->ray.sidedist_y)
+		{
+			simu->ray.sidedist_x += simu->ray.deltadist_x;
+			simu->ray.map_x += simu->ray.step_x;
+			simu->ray.side = 0;
+		}
+		else
+		{
+			simu->ray.sidedist_y += simu->ray.deltadist_y;
+			simu->ray.map_y += simu->ray.step_y;
+			simu->ray.side = 1;
+		}
+		if (simu->map->map[simu->ray.map_x][simu->ray.map_y] == '1')
+			simu->ray.hit = 1;
+	}
+}
+
+void	calculate_step_and_sidedist(t_simu *simu)
+{
+	if (simu->ray.raydir_x < 0)
+	{
+		simu->ray.step_x = -1;
+		simu->ray.sidedist_x = (simu->x_view - simu->ray.map_x)
+			* simu->ray.deltadist_x;
+	}
+	else
+	{
+		simu->ray.step_x = 1;
+		simu->ray.sidedist_x = (simu->ray.map_x + 1.0 - simu->x_view)
+			* simu->ray.deltadist_x;
+	}
+	if (simu->ray.raydir_y < 0)
+	{
+		simu->ray.step_y = -1;
+		simu->ray.sidedist_y = (simu->y_view - simu->ray.map_y)
+			* simu->ray.deltadist_y;
+	}
+	else
+	{
+		simu->ray.step_y = 1;
+		simu->ray.sidedist_y = (simu->ray.map_y + 1.0 - simu->y_view)
+			* simu->ray.deltadist_y;
+	}
+}
+
+void	raycasting_init_step(t_simu *simu, int x)
+{
+	simu->ray.camera_x = 2 * x / (double)simu->mlx_data->width - 1;
+	simu->ray.raydir_x = simu->dir_x + simu->plane_x
+		* simu->ray.camera_x;
+	simu->ray.raydir_y = simu->dir_y + simu->plane_y
+		* simu->ray.camera_x;
+	simu->ray.map_x = (int)simu->x_view;
+	simu->ray.map_y = (int)simu->y_view;
+	if (simu->ray.raydir_x == 0)
+		simu->ray.deltadist_x = 1e30;
+	else
+		simu->ray.deltadist_x = fabs(1 / simu->ray.raydir_x);
+	if (simu->ray.raydir_y == 0)
+		simu->ray.deltadist_y = 1e30;
+	else
+		simu->ray.deltadist_y = fabs(1 / simu->ray.raydir_y);
+	simu->ray.x = x;
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   render.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/08 17:25:04 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/10 14:59:35 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/raycasting.h"
+
+static int	select_texture(t_simu *simu)
+{
+	if (simu->ray.side == 0)
+	{
+		if (simu->ray.raydir_x > 0)
+			return (2);
+		return (3);
+	}
+	if (simu->ray.raydir_y > 0)
+		return (1);
+	return (0);
+}
+
+static double	calc_wall_x(t_simu *simu)
+{
+	double	wall_x;
+
+	if (simu->ray.side == 0)
+		wall_x = simu->y_view + simu->ray.perpwalldist
+			* simu->ray.raydir_y;
+	else
+		wall_x = simu->x_view + simu->ray.perpwalldist
+			* simu->ray.raydir_x;
+	return (wall_x - floor(wall_x));
+}
+
+static t_texture_vars	get_texture_details(t_simu *simu,
+		int tex_index, double wall_x)
+{
+	t_texture_vars	tv;
+	int				tex_w;
+	int				tex_h;
+
+	tex_w = simu->mlx_data->textures[tex_index].width;
+	tex_h = simu->mlx_data->textures[tex_index].height;
+	tv.tex_x = (int)(wall_x * (double)tex_w);
+	if ((simu->ray.side == 0 && simu->ray.raydir_x > 0)
+		|| (simu->ray.side == 1 && simu->ray.raydir_y < 0))
+		tv.tex_x = tex_w - tv.tex_x - 1;
+	tv.step = 1.0 * tex_h / simu->ray.line_height;
+	tv.tex_pos = (simu->ray.draw_start - simu->mlx_data->height / 2
+			+ simu->ray.line_height / 2) * tv.step;
+	return (tv);
+}
+
+static void	draw_wall(t_simu *simu, int x, int tex_index, double wall_x)
+{
+	t_texture_vars	tv;
+	int				y;
+	int				tex_y;
+	int				color;
+	int				tex_w;
+
+	tv = get_texture_details(simu, tex_index, wall_x);
+	y = simu->ray.draw_start;
+	tex_w = simu->mlx_data->textures[tex_index].width;
+	while (y < simu->ray.draw_end)
+	{
+		tex_y = (int)tv.tex_pos;
+		tv.tex_pos += tv.step;
+		color = simu->mlx_data->textures[tex_index].addr[
+			tex_w * tex_y + tv.tex_x];
+		put_pixel_to_image(simu, x, y, color);
+		y++;
+	}
+	while (y < simu->mlx_data->height)
+	{
+		put_pixel_to_image(simu, x, y, simu->map->floor_color);
+		y++;
+	}
+}
+
+void	render_wall_column(t_simu *simu, int x)
+{
+	double	wall_x;
+	int		tex_index;
+	int		y;
+
+	y = 0;
+	draw_ceiling_floor(simu, x, &y);
+	wall_x = calc_wall_x(simu);
+	tex_index = select_texture(simu);
+	draw_wall(simu, x, tex_index, wall_x);
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   render2.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/10 15:00:02 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/10 15:00:06 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/struct/raycasting.h"
+
+void	draw_ceiling_floor(t_simu *simu, int x, int *y)
+{
+	while (*y < simu->ray.draw_start)
+	{
+		put_pixel_to_image(simu, x, *y, simu->map->roof_color);
+		(*y)++;
+	}
+}

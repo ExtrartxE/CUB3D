@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   collision.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 16:45:34 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 18:51:44 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/10 16:22:12 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ Does allow for collisions with two walls in the cell corner.
 void	collision_simple(t_simu *simu, int region, int ind_x, int ind_y)
 {
 	double	coll_radius;
-
+	
 	coll_radius = simu->coll_radius;
 	if ((region == 8 || region == 1 || region == 2)
 		&& simu->map->map[ind_x][ind_y + 1] == '1')
