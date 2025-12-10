@@ -6,7 +6,7 @@
 #    By: paboute <paboute@student.s19.be>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/12/10 16:07:56 by paboute          ###   ########.fr        #
+#    Updated: 2025/12/10 16:09:36 by paboute          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -25,8 +25,6 @@ MLX = $(SRC)/mlx
 
 MY_SOURCES =	$(SRC)/main.c \
 				$(SRC)/cleaner.c \
-				$(SRC)/quitter.c \
-				$(SRC)/hooks.c \
 				$(SRC)/utils.c \
 				$(SRC)/printer.c \
 				$(STR)/map.c \
@@ -56,7 +54,6 @@ MY_SOURCES =	$(SRC)/main.c \
 
 MY_INCLUDES =	includes/main.h \
 				includes/parser.h \
-				includes/hooks.h \
 				includes/walking.h \
 				includes/collision.h \
 				includes/error.h \
