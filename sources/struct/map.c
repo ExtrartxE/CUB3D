@@ -3,14 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   map.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:34:26 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 13:34:43 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/10 15:02:32 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/main.h"
+
+/*
+Converts R, G, B components (0-255) into a single ARGB integer color value.
+*/
+static int	rgb_to_int(int r, int g, int b)
+{
+	return (0xFF << 24 | r << 16 | g << 8 | b);
+}
 
 /*
 Initializes an empty map.
@@ -90,6 +98,8 @@ int	set_roof(t_map **map, char *rgb)
 		return (-1);
 	if (check_valid_rgb((*map)->roof))
 		return (-1);
+	(*map)->roof_color = rgb_to_int((*map)->roof[0],
+			(*map)->roof[1], (*map)->roof[2]);
 	(*map)->elem_parsed++;
 	return (0);
 }
@@ -124,6 +134,8 @@ int	set_floor(t_map **map, char *rgb)
 		return (-1);
 	if (check_valid_rgb((*map)->floor))
 		return (-1);
+	(*map)->floor_color = rgb_to_int((*map)->floor[0],
+			(*map)->floor[1], (*map)->floor[2]);
 	(*map)->elem_parsed++;
 	return (0);
 }

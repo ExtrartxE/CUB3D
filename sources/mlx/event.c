@@ -6,17 +6,12 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/30 18:26:25 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/04 19:00:08 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/10 15:06:08 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/struct/simulation.h"
 #include "../../includes/struct/mlx_data.h"
-
-static void	update_player_state(t_simu *simu)
-{
-
-}
 
 /*
 Closes the window and cleans all allocated resources.
@@ -33,11 +28,21 @@ Main loop handler for updating player position and rendering.
 */
 int	handle_keys(t_simu *simu)
 {
+	int	x;
+
 	update_player_state(simu);
-	// 2. Raycasting (à coder)
-	// raycasting_render(simu); 
-	mlx_put_image_to_window(simu->mlx_data->mlx_ptr, simu->mlx_data->mlx_win, 
-							simu->mlx_data->img, 0, 0);              
+	x = 0;
+	while (x < simu->mlx_data->width)
+	{
+		raycasting_init_step(simu, x);
+		calculate_step_and_sidedist(simu);
+		perform_dda(simu);
+		calculate_projection(simu);
+		render_wall_column(simu, x);
+		x++;
+	}
+	mlx_put_image_to_window(simu->mlx_data->mlx_ptr,
+		simu->mlx_data->mlx_win, simu->mlx_data->img, 0, 0);
 	return (0);
 }
 

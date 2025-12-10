@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/28 18:01:46 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/04 16:49:35 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/10 15:03:31 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,11 @@
 #include "../../includes/struct/simulation.h"
 #include "../../includes/struct/mlx_data.h"
 
-/*
-Destroys MLX images and window, then frees the t_data_mlx structure.
-*/
 void	mlx_data_cleaner(t_data_mlx **mlx_data)
 {
 	int	i;
 
-	if (!mlx_data || !*mlx_data)
+	if (!mlx_data || !*mlx_data || !(*mlx_data)->mlx_ptr)
 		return ;
 	i = -1;
 	while (++i < 4)
@@ -33,7 +30,11 @@ void	mlx_data_cleaner(t_data_mlx **mlx_data)
 	if ((*mlx_data)->img)
 		mlx_destroy_image((*mlx_data)->mlx_ptr, (*mlx_data)->img);
 	if ((*mlx_data)->mlx_win)
+	{
+		mlx_clear_window((*mlx_data)->mlx_ptr, (*mlx_data)->mlx_win);
 		mlx_destroy_window((*mlx_data)->mlx_ptr, (*mlx_data)->mlx_win);
+	}
+	mlx_destroy_display((*mlx_data)->mlx_ptr);
 	free(*mlx_data);
 	*mlx_data = NULL;
 }

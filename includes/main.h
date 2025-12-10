@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 13:29:36 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/05 04:04:16 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/10 15:10:04 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include <math.h>
 
 # include "../mlx_linux/mlx.h"
+//# include "../mlx_linux/mlx_int.h"
 
 # include "../libft/libft.h"
 # include "../gnl/ft_get_next_line.h"
@@ -39,5 +40,9 @@
 
 # include "error.h"
 # include "cleaner.h"
+
+# define ROT_SPD 0.00390625
+# define MOV_SPD 1.0
+# define PI 3.141592653589793
 
 #endif

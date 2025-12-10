@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:17:12 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/05 03:48:39 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/10 14:48:12 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,16 +15,19 @@
 
 # include <fcntl.h>
 # include <unistd.h>
-# include <stdio.h>
 # include <stdlib.h>
+# include <stdio.h>
 # include <sys/time.h>
-# include "../../mlx_linux/mlx.h"
 
-# include "../libft/libft.h"
 # include "../../mlx_linux/mlx.h"
+# include "../libft/libft.h"
 # include "mlx_data.h"
 
-typedef struct s_map	t_map;
+# ifndef PI
+#  define PI 3.141592653589793
+# endif
+
+typedef struct s_map		t_map;
 typedef struct s_data_mlx	t_data_mlx;
 
 typedef struct s_ray
@@ -47,37 +50,30 @@ typedef struct s_ray
 	int		draw_start;
 	int		draw_end;
 	int		x;
-}				t_ray;
+}			t_ray;
 
 typedef struct s_simu
 {
-	//Player position and view
-	double	dir_x;
-	double	dir_y;
-	double	movespeed;
-	double	rotspeed;
-
-	//pasring and collision
-	int			x_calc;		// Coords used for calculations only
-	int			y_calc;		//
-	double		x_view;	// location of point of view.
-	double		y_view;	//
-	double		angle;		// Where we look at.	0.0 => north	90.0 => east
-	double		dir;		// [0 ; 90 ; 180 ; 270] => [straight ; right ; back ; left]
-	int			index_x;		// case where we are before movement.
-	int			index_y;		//
+	double		dir_x;
+	double		dir_y;
+	double		movespeed;
+	double		rotspeed;
+	int			x_calc;
+	int			y_calc;
+	double		x_view;
+	double		y_view;
+	double		angle;
+	double		dir;
+	int			index_x;
+	int			index_y;
 	double		plane_x;
 	double		plane_y;
-	
 	double		wall_size;
 	double		char_size;
-	double		coll_radius;	// Dependant from wall_size (more accurately to cell_size but we expect them to be equal))
-
-	t_map		*map;	// ALL the data obtained for the .cub file
-	t_data_mlx	*mlx_data;	// for mlx
+	double		coll_radius;
+	t_map		*map;
+	t_data_mlx	*mlx_data;
 	t_ray		ray;
-	
-}				t_simu;
-
+}			t_simu;
 
 #endif

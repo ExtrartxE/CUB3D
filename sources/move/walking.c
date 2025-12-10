@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 13:17:21 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/05 04:07:07 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/10 15:08:44 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,13 +15,46 @@
 /*
 A modulo (%) specialized for PI
 */
-static double	modulo_pi(double pouf)
+static double	modulo_2pi(double pouf)
 {
 	while (pouf < 0)
-		pouf += 3.141592653589793;
-	while (pouf >= 3.141592653589793)
-		pouf -= 3.141592653589793;
+		pouf += 2 * PI;
+	while (pouf >= 2 * PI)
+		pouf -= 2 * PI;
 	return (pouf);
+}
+
+/*
+Calculate the walking direction depending
+on the current angle and all the inputs.
+*/
+static double	calculate_dir(t_simu *simu)
+{
+	double	dir;
+
+	if (simu->mlx_data->forward && simu->mlx_data->left
+		&& !simu->mlx_data->back && !simu->mlx_data->right)
+		return (modulo_2pi(simu->angle + 7 * PI / 4));
+	dir = 0;
+	if (simu->mlx_data->back && !simu->mlx_data->forward)
+		dir = PI;
+	if (simu->mlx_data->left && !simu->mlx_data->right)
+	{
+		if (simu->mlx_data->back && !simu->mlx_data->forward)
+			dir = (dir + 3 * PI / 2) / 2;
+		else
+			dir = 3 * PI / 2;
+	}
+	else if (simu->mlx_data->right && !simu->mlx_data->left)
+	{
+		if ((simu->mlx_data->back && !simu->mlx_data->forward)
+			|| (simu->mlx_data->forward && !simu->mlx_data->back))
+			dir = (dir + PI / 2) / 2;
+		else
+			dir = PI / 2;
+	}
+	dir = modulo_2pi(simu->angle + dir);
+	return (dir);
 }
 
 /*
@@ -31,10 +64,13 @@ Then proceed to verify if he/she/they
 Any correction will be done in function called by the above mentioned function.
 Then update the index of the cell we are now in.
 */
-void	walking(t_simu *simu, double dir, double speed)
+void	walking(t_simu *simu)
 {
-	simu->x_calc = simu->x_view + speed * sin(dir);
-	simu->y_calc = simu->y_view + speed * cos(dir);
+	double	dir;
+
+	dir = calculate_dir(simu);
+	simu->x_calc = simu->x_view + MOV_SPD * sin(dir);
+	simu->y_calc = simu->y_view + MOV_SPD * cos(dir);
 	collision_detection(simu);
 	simu->index_x = (int)(simu->x_view / simu->wall_size);
 	simu->index_y = (int)(simu->y_view / simu->wall_size);
@@ -49,20 +85,25 @@ which remains to be determined while testing.
 */
 int	moving(t_simu *simu)
 {
-	if (simu->mlx_data->rotate_left)
-		simu->angle = modulo_pi(simu->angle - 0.00390625);
-	if (simu->mlx_data->rotate_right)
-		simu->angle = modulo_pi(simu->angle + 0.00390625);
-	if (simu->angle < 0.00390625 || simu->angle > 3.13768638)
+	double	prec;
+
+	prec = ROT_SPD * 0.9;
+	if (simu->mlx_data->rotate_left && !simu->mlx_data->rotate_right)
+		simu->angle = modulo_2pi(simu->angle - ROT_SPD);
+	if (simu->mlx_data->rotate_right && !simu->mlx_data->rotate_left)
+		simu->angle = modulo_2pi(simu->angle + ROT_SPD);
+	if (simu->angle < prec || simu->angle > 2 * PI - prec)
 		simu->angle = 0;
-	else if (simu->angle > 0.78149191 && simu->angle < 0.78930441)
-		simu->angle = 3.141592653589793 / 4;
-	else if (simu->angle > 1.56689007 && simu->angle < 1.57470257)
-		simu->angle = 3.141592653589793 / 2;
-	else if (simu->angle > 2.35228823 && simu->angle < 2.36010073)
-		simu->angle = 3.141592653589793 * 3 / 4;
-	if (simu->mlx_data->forward || simu->mlx_data->back
-		|| simu->mlx_data->left || simu->mlx_data->right)
-		walking(simu, modulo_pi(simu->dir + simu->angle), 1);
+	else if (simu->angle > PI / 2 - prec && simu->angle < PI / 2 + prec)
+		simu->angle = PI / 2;
+	else if (simu->angle > PI - prec && simu->angle < PI + prec)
+		simu->angle = PI;
+	else if (simu->angle > 3 * PI / 2 - prec && simu->angle < 3 * PI / 2 + prec)
+		simu->angle = 3 * PI / 2;
+	if ((simu->mlx_data->forward || simu->mlx_data->back
+			|| simu->mlx_data->left || simu->mlx_data->right)
+		&& !(simu->mlx_data->forward && simu->mlx_data->back
+			&& simu->mlx_data->left && simu->mlx_data->right))
+		walking(simu);
 	return (0);
 }

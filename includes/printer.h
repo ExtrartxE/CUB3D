@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   printer.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:15:20 by praucq            #+#    #+#             */
-/*   Updated: 2025/10/30 10:33:53 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/10 15:07:45 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,5 +17,6 @@
 # include "struct/simulation.h"
 
 void	print_map_data(t_map *map);
+void	print_simu_data(t_simu *simu);
 
 #endif

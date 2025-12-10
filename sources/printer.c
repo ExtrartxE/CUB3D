@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   printer.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:15:00 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 13:34:19 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/10 15:08:05 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,4 +39,28 @@ void	print_map_data(t_map *map)
 			printf("%c", map->map[x][y]);
 		printf("\n");
 	}
+}
+
+void	print_key_infos(t_simu *simu)
+{
+	printf("\tW : %d\nA : %d\t", simu->mlx_data->forward, simu->mlx_data->left);
+	printf("S : %d\tD : %d\n", simu->mlx_data->back, simu->mlx_data->right);
+	printf("left : %d\t", simu->mlx_data->rotate_left);
+	printf("right : %d\n\n", simu->mlx_data->rotate_right);
+}
+
+void	print_location_infos(t_simu *simu)
+{
+	printf("x : %f\ty : %f", simu->x_view, simu->y_view);
+	printf("\nangle = %f\n\n", simu->angle);
+}
+
+void	print_simu_data(t_simu *simu)
+{
+	if (!simu)
+		return ;
+	printf("\033[2J");
+	printf("\033[%d;%dH", 0, 0);
+	print_key_infos(simu);
+	print_location_infos(simu);
 }

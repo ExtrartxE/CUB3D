@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 18:43:49 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/05 04:17:52 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/10 14:47:37 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,9 @@
 # include <sys/time.h>
 # include "../libft/libft.h"
 # include "../gnl/ft_get_next_line.h"
+# include "struct/map.h"
 
 typedef struct s_simu	t_simu;
-
-# include "struct/map.h"
 
 /*	cleaner.c	*/
 void	map_cleaner(t_map **map);

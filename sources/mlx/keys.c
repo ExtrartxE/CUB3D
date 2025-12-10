@@ -1,9 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   keys.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/10 15:03:53 by paboute           #+#    #+#             */
+/*   Updated: 2025/12/10 15:04:26 by paboute          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../includes/struct/simulation.h"
 #include "../../includes/struct/mlx_data.h"
 
-/*
-** Handle key press (set movement/rotation flags).
-*/
+/*Handle key press (set movement/rotation flags).*/
 int	key_press(int keycode, t_simu *simu)
 {
 	if (keycode == KEY_ESC)
@@ -23,9 +33,7 @@ int	key_press(int keycode, t_simu *simu)
 	return (0);
 }
 
-/*
-** Handle key release (reset movement/rotation flags).
-*/
+/*Handle key release (reset movement/rotation flags).*/
 int	key_release(int keycode, t_simu *simu)
 {
 	if (keycode == KEY_W)

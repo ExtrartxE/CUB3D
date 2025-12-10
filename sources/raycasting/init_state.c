@@ -6,51 +6,36 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/30 19:29:10 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/04 19:10:44 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/10 14:51:20 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/struct/simulation.h"
-#include "../../includes/struct/mlx_data.h"
-#include <math.h>
+#include "../../includes/struct/raycasting.h"
 
-#define FOV_FACTOR 0.66
-
-/*
-** Convert degrees to radians.
-*/
-static double	deg_to_rad(double angle)
-{
-	return (angle * M_PI / 180.0);
-}
-
-/*
-** Compute initial angle from map char and replace it by '0'.
-*/
+/*Compute initial angle (in radians) from map char and replace it by '0'.*/
 static double	get_player_angle_and_clean(t_simu *simu)
 {
 	char	start_char;
 	double	angle;
 
 	angle = 0.0;
-	start_char = simu->map->map[simu->map->start_x][simu->map->start_y];
+	start_char = simu->map->map
+	[simu->map->start_x][simu->map->start_y];
 	if (start_char == 'E')
 		angle = 0.0;
 	else if (start_char == 'N')
-		angle = 90.0;
+		angle = PI / 2.0;
 	else if (start_char == 'W')
-		angle = 180.0;
+		angle = PI;
 	else if (start_char == 'S')
-		angle = 270.0;
+		angle = 3.0 * PI / 2.0;
 	else
 		ft_mlx_error_clean(simu, "Error\nPlayer starting orientation\n");
 	simu->map->map[simu->map->start_x][simu->map->start_y] = '0';
 	return (angle);
 }
 
-/*
-** Allocate and initialize mlx structure.
-*/
+/* Allocate and initialize mlx structure.*/
 void	init_data_mlx(t_simu *simu)
 {
 	t_data_mlx	*mlx;
@@ -64,9 +49,7 @@ void	init_data_mlx(t_simu *simu)
 	simu->mlx_data = mlx;
 }
 
-/*
-** Initialize simu struct.
-*/
+/*Initialize simu struct.*/
 void	init_simu_state(t_simu *simu)
 {
 	simu->map = NULL;
@@ -88,21 +71,16 @@ void	init_simu_state(t_simu *simu)
 	simu->coll_radius = 0.0;
 }
 
-/*
-** Compute initial position, direction and camera plane.
-*/
+/* Compute initial position, direction and camera plane.*/
 void	init_player_state(t_simu *simu)
 {
-	double	rad_angle;
-
 	simu->x_view = (double)simu->map->start_x + 0.5;
 	simu->y_view = (double)simu->map->start_y + 0.5;
 	simu->angle = get_player_angle_and_clean(simu);
-	rad_angle = deg_to_rad(simu->angle);
-	simu->dir_x = cos(rad_angle);
-	simu->dir_y = sin(rad_angle);
-	simu->plane_x = sin(rad_angle) * FOV_FACTOR;
-	simu->plane_y = -cos(rad_angle) * FOV_FACTOR;
+	simu->dir_x = cos(simu->angle);
+	simu->dir_y = sin(simu->angle);
+	simu->plane_x = sin(simu->angle) * FOV_FACTOR;
+	simu->plane_y = -cos(simu->angle) * FOV_FACTOR;
 	simu->movespeed = 0.08;
 	simu->rotspeed = 0.04;
 	simu->wall_size = 1.0;
