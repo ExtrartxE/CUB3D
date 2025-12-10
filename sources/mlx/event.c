@@ -6,12 +6,13 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/30 18:26:25 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/10 15:06:08 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/10 16:18:33 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/struct/simulation.h"
 #include "../../includes/struct/mlx_data.h"
+#include "../../includes/struct/raycasting.h"
 
 /*
 Closes the window and cleans all allocated resources.
