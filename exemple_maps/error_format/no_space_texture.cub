@@ -1,0 +1,11 @@
+NO ./textures/red_brick_wall_128.xpm
+SO ./textures/blue_brick_wall_128.xpm
+WE./textures/green_brick_wall_128.xpm
+EA ./textures/yellow_brick_wall_128.xpm
+
+F 63,155,11
+C 225, 30 ,0
+
+111
+1N1
+111

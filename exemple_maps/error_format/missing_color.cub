@@ -3,7 +3,7 @@ SO ./textures/blue_brick_wall_128.xpm
 WE ./textures/green_brick_wall_128.xpm
 EA ./textures/yellow_brick_wall_128.xpm
 
-F 220,100,0
+F 63,155,11
 
 111
 1N1
