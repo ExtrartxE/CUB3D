@@ -6,11 +6,12 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 18:49:41 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 13:35:51 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/11 14:33:22 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/main.h"
+#include "../../includes/error.h"
+#include "../../includes/parser.h"
 
 /*
 Writes the given input into the error field and abort the program.

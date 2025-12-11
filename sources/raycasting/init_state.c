@@ -6,11 +6,12 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/30 19:29:10 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/10 14:51:20 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/11 14:49:20 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/struct/raycasting.h"
+#include "../../includes/walking.h"
 
 /*Compute initial angle (in radians) from map char and replace it by '0'.*/
 static double	get_player_angle_and_clean(t_simu *simu)
@@ -81,8 +82,8 @@ void	init_player_state(t_simu *simu)
 	simu->dir_y = sin(simu->angle);
 	simu->plane_x = sin(simu->angle) * FOV_FACTOR;
 	simu->plane_y = -cos(simu->angle) * FOV_FACTOR;
-	simu->movespeed = 0.08;
-	simu->rotspeed = 0.04;
+	simu->movespeed = MOV_SPD;
+	simu->rotspeed = ROT_SPD;
 	simu->wall_size = 1.0;
 	simu->char_size = 0.5;
 	simu->coll_radius = 0.25;

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   printer.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 10:15:00 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/10 15:08:05 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/11 14:30:53 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/main.h"
+#include "../includes/printer.h"
 
 /*
 Print most of the information contained in the structure
@@ -43,24 +43,26 @@ void	print_map_data(t_map *map)
 
 void	print_key_infos(t_simu *simu)
 {
-	printf("\tW : %d\nA : %d\t", simu->mlx_data->forward, simu->mlx_data->left);
-	printf("S : %d\tD : %d\n", simu->mlx_data->back, simu->mlx_data->right);
-	printf("left : %d\t", simu->mlx_data->rotate_left);
-	printf("right : %d\n\n", simu->mlx_data->rotate_right);
+	printf("\t\tW : %d\n", simu->mlx_data->forward);
+	printf("\tA : %d", simu->mlx_data->left);
+	printf("\tS : %d", simu->mlx_data->back);
+	printf("\tD : %d\n", simu->mlx_data->right);
+	printf("\t\brL : %d", simu->mlx_data->rotate_left);
+	printf("\t\t\brR : %d\n\n", simu->mlx_data->rotate_right);
 }
 
 void	print_location_infos(t_simu *simu)
 {
-	printf("x : %f\ty : %f", simu->x_view, simu->y_view);
-	printf("\nangle = %f\n\n", simu->angle);
+	printf("\t    x\t: %f          \n", simu->x_view);
+	printf("\t    y\t: %f          ", simu->y_view);
+	printf("\n\t  angle\t: %f\n\n", simu->angle);
 }
 
 void	print_simu_data(t_simu *simu)
 {
 	if (!simu)
 		return ;
-	printf("\033[2J");
-	printf("\033[%d;%dH", 0, 0);
+	printf("\033[%d;%dH", 5, 0);
 	print_key_infos(simu);
 	print_location_infos(simu);
 }

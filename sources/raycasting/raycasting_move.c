@@ -6,17 +6,18 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 13:40:00 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/08 17:22:13 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/11 14:48:13 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/struct/raycasting.h"
+#include "../../includes/walking.h"
 
 /*
 ** Handles player rotation by updating the direction and camera
 ** plane vectors.
 */
-static void	handle_rotation(t_simu *simu)
+/* static void	handle_rotation(t_simu *simu)
 {
 	double	old_dir_x;
 	double	old_plane_x;
@@ -39,12 +40,12 @@ static void	handle_rotation(t_simu *simu)
 		- simu->plane_y * sin(rot_speed);
 	simu->plane_y = old_plane_x * sin(rot_speed)
 		+ simu->plane_y * cos(rot_speed);
-}
+} */
 
 /*
 ** Handles forward/backward movement with collision check.
 */
-static void	handle_forward_back(t_simu *simu)
+/* static void	handle_forward_back(t_simu *simu)
 {
 	double	ms;
 
@@ -67,12 +68,12 @@ static void	handle_forward_back(t_simu *simu)
 			[(int)(simu->y_view - simu->dir_y * ms * 2)] == '0')
 			simu->y_view -= simu->dir_y * ms;
 	}
-}
+} */
 
 /*
 ** Handles left/right strafing with collision check.
 */
-static void	handle_strafe(t_simu *simu)
+/* static void	handle_strafe(t_simu *simu)
 {
 	double	ms;
 
@@ -95,14 +96,23 @@ static void	handle_strafe(t_simu *simu)
 			[(int)(simu->y_view + simu->dir_x * ms * 2)] == '0')
 			simu->y_view += simu->dir_x * ms;
 	}
-}
+} */
 
 /*
 ** Master movement update function.
 */
 void	update_player_state(t_simu *simu)
 {
+	moving(simu);
+	simu->dir_x = cos(simu->angle);
+	simu->dir_y = sin(simu->angle);
+	simu->plane_x = sin(simu->angle) * FOV_FACTOR;
+	simu->plane_y = -cos(simu->angle) * FOV_FACTOR;
+}
+
+/* void	update_player_state(t_simu *simu)
+{
 	handle_forward_back(simu);
 	handle_strafe(simu);
 	handle_rotation(simu);
-}
+} */

@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   walking.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 13:17:21 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/10 15:08:44 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/11 14:52:30 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/main.h"
+#include "../../includes/walking.h"
+#include "../../includes/collision.h"
 
 /*
 A modulo (%) specialized for PI
@@ -32,23 +33,23 @@ static double	calculate_dir(t_simu *simu)
 {
 	double	dir;
 
-	if (simu->mlx_data->forward && simu->mlx_data->left
-		&& !simu->mlx_data->back && !simu->mlx_data->right)
+	if (simu->mlx_data->forward && simu->mlx_data->right
+		&& !simu->mlx_data->left && !simu->mlx_data->back)
 		return (modulo_2pi(simu->angle + 7 * PI / 4));
 	dir = 0;
 	if (simu->mlx_data->back && !simu->mlx_data->forward)
 		dir = PI;
-	if (simu->mlx_data->left && !simu->mlx_data->right)
+	if (simu->mlx_data->right && !simu->mlx_data->left)
 	{
 		if (simu->mlx_data->back && !simu->mlx_data->forward)
 			dir = (dir + 3 * PI / 2) / 2;
 		else
 			dir = 3 * PI / 2;
 	}
-	else if (simu->mlx_data->right && !simu->mlx_data->left)
+	else if (simu->mlx_data->left && !simu->mlx_data->right)
 	{
-		if ((simu->mlx_data->back && !simu->mlx_data->forward)
-			|| (simu->mlx_data->forward && !simu->mlx_data->back))
+		if ((simu->mlx_data->forward && !simu->mlx_data->back)
+			|| (simu->mlx_data->back && !simu->mlx_data->forward))
 			dir = (dir + PI / 2) / 2;
 		else
 			dir = PI / 2;
@@ -69,11 +70,13 @@ void	walking(t_simu *simu)
 	double	dir;
 
 	dir = calculate_dir(simu);
-	simu->x_calc = simu->x_view + MOV_SPD * sin(dir);
-	simu->y_calc = simu->y_view + MOV_SPD * cos(dir);
+	simu->x_calc = simu->x_view + MOV_SPD * cos(dir);
+	simu->y_calc = simu->y_view + MOV_SPD * sin(dir);
+	simu->index_x = (int)(simu->x_calc / simu->wall_size);
+	simu->index_y = (int)(simu->y_calc / simu->wall_size);
 	collision_detection(simu);
-	simu->index_x = (int)(simu->x_view / simu->wall_size);
-	simu->index_y = (int)(simu->y_view / simu->wall_size);
+	simu->y_view = simu->y_calc;
+	simu->x_view = simu->x_calc;
 }
 
 /*
@@ -89,9 +92,9 @@ int	moving(t_simu *simu)
 
 	prec = ROT_SPD * 0.9;
 	if (simu->mlx_data->rotate_left && !simu->mlx_data->rotate_right)
-		simu->angle = modulo_2pi(simu->angle - ROT_SPD);
-	if (simu->mlx_data->rotate_right && !simu->mlx_data->rotate_left)
 		simu->angle = modulo_2pi(simu->angle + ROT_SPD);
+	if (simu->mlx_data->rotate_right && !simu->mlx_data->rotate_left)
+		simu->angle = modulo_2pi(simu->angle - ROT_SPD);
 	if (simu->angle < prec || simu->angle > 2 * PI - prec)
 		simu->angle = 0;
 	else if (simu->angle > PI / 2 - prec && simu->angle < PI / 2 + prec)

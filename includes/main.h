@@ -21,7 +21,6 @@
 # include <math.h>
 
 # include "../mlx_linux/mlx.h"
-//# include "../mlx_linux/mlx_int.h"
 
 # include "../libft/libft.h"
 # include "../gnl/ft_get_next_line.h"
@@ -39,9 +38,5 @@
 
 # include "error.h"
 # include "cleaner.h"
-
-# define ROT_SPD 0.00390625
-# define MOV_SPD 1.0
-# define PI 3.141592653589793
 
 #endif

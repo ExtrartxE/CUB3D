@@ -6,13 +6,13 @@
 #    By: paboute <paboute@student.s19.be>           +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/10/30 10:34:48 by praucq            #+#    #+#              #
-#    Updated: 2025/12/10 16:10:31 by paboute          ###   ########.fr        #
+#    Updated: 2025/12/05 04:29:47 by paboute          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = cub3D
 
-CFLAGS = -Wall -Wextra
+CFLAGS = -Wall -Wextra -Werror -MP -MMD
 
 SRC = sources
 PAR = $(SRC)/parser
@@ -72,6 +72,8 @@ MINILIBX_LIBRARY = mlx_linux/libmlx.a
 OBJ_DIR = obj
 MY_OBJECTS = $(addprefix $(OBJ_DIR)/,$(MY_SOURCES:%.c=%.o))
 
+DEPS := $(MY_OBJECTS:.o=.d)
+
 $(OBJ_DIR)/%.o : %.c
 	@mkdir -p $(OBJ_DIR)
 	@mkdir -p $(OBJ_DIR)/$(SRC)
@@ -102,7 +104,6 @@ library:
 clean:
 	rm -rf $(OBJ_DIR)
 	cd libft && make clean
-	cd mlx_linux && make clean
 
 fclean: clean
 	cd libft && make fclean
@@ -112,3 +113,5 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re library
+
+-include $(DEPS)

@@ -6,11 +6,12 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:40:41 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 13:35:56 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/11 14:28:43 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/main.h"
+#include "../../includes/error.h"
+#include "../../includes/parser.h"
 
 /*
 Simple error raiser, cleaner launcher and program aborter

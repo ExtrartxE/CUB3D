@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/28 18:01:46 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/10 15:03:31 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/11 14:48:31 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void	mlx_data_cleaner(t_data_mlx **mlx_data)
 		mlx_destroy_window((*mlx_data)->mlx_ptr, (*mlx_data)->mlx_win);
 	}
 	mlx_destroy_display((*mlx_data)->mlx_ptr);
+	free((*mlx_data)->mlx_ptr);
 	free(*mlx_data);
 	*mlx_data = NULL;
 }

@@ -6,11 +6,11 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/24 13:33:15 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 13:35:35 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/11 14:31:58 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/main.h"
+#include "../../includes/parser.h"
 
 /*
 Determine the map's dimensions and saves it in the t_map structure.
