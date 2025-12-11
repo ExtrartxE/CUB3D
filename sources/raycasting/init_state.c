@@ -82,9 +82,15 @@ void	init_player_state(t_simu *simu)
 	simu->dir_y = sin(simu->angle);
 	simu->plane_x = sin(simu->angle) * FOV_FACTOR;
 	simu->plane_y = -cos(simu->angle) * FOV_FACTOR;
-	simu->movespeed = MOV_SPD;
 	simu->rotspeed = ROT_SPD;
 	simu->wall_size = 1.0;
 	simu->char_size = 0.5;
-	simu->coll_radius = 0.25;
+	if (COL_RAD > 0 && COL_RAD < 0.5)
+		simu->coll_radius = COL_RAD * simu->wall_size;
+	else
+		simu->coll_radius = 0.25 * simu->wall_size;
+	if (MOV_SPD > 0 && MOV_SPD < simu->coll_radius)
+		simu->movespeed = MOV_SPD;
+	else
+		simu->movespeed = simu->coll_radius / 4;
 }
