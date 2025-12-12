@@ -85,8 +85,8 @@ void	init_player_state(t_simu *simu)
 	simu->rotspeed = ROT_SPD;
 	simu->wall_size = 1.0;
 	simu->char_size = 0.5;
-	if (simu->coll_radius > 0 && simu->coll_radius < 0.5)
-		simu->coll_radius = simu->coll_radius * simu->wall_size;
+	if (COL_RAD > 0 && COL_RAD < 0.5)
+		simu->coll_radius = COL_RAD * simu->wall_size;
 	else
 		simu->coll_radius = 0.25 * simu->wall_size;
 	if (MOV_SPD > 0 && MOV_SPD < simu->coll_radius)

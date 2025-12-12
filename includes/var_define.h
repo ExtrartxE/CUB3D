@@ -15,6 +15,9 @@
 
 # define ROT_SPD 0.005
 # define MOV_SPD 0.0075
+//# define MOV_SPD 0.2
+
+# define COL_RAD 0.15
 
 # ifndef PI
 #  define PI 3.141592653589793
