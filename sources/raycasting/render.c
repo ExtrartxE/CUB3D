@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 17:25:04 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/10 14:59:35 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/12 03:29:40 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,12 +17,12 @@ static int	select_texture(t_simu *simu)
 	if (simu->ray.side == 0)
 	{
 		if (simu->ray.raydir_x > 0)
-			return (2);
-		return (3);
+			return (3);
+		return (2);
 	}
 	if (simu->ray.raydir_y > 0)
-		return (1);
-	return (0);
+		return (0);
+	return (1);
 }
 
 static double	calc_wall_x(t_simu *simu)
