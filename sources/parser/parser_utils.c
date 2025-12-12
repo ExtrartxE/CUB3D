@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
+/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 17:08:09 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/11 14:31:44 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/12 11:35:24 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ int	is_not_map_line(char *line)
 	if (!line)
 		return (0);
 	reader = 0;
-	while (line[reader] && ft_belongto(line[reader], " \t\v\f\r01NESO"))
+	while (line[reader] && ft_belongto(line[reader], " \t\v\f\r01NESW"))
 		reader++;
 	if (line[reader] && line[reader] != '\n')
 		return (-1);
