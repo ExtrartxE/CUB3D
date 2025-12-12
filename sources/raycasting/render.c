@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/08 17:25:04 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/12 03:29:40 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/12 03:54:31 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ static int	select_texture(t_simu *simu)
 	if (simu->ray.side == 0)
 	{
 		if (simu->ray.raydir_x > 0)
-			return (3);
-		return (2);
+			return (2);
+		return (3);
 	}
 	if (simu->ray.raydir_y > 0)
 		return (0);
