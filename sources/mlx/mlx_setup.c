@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/28 16:55:45 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/04 16:49:28 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/12 04:04:02 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,10 @@ Loads all wall textures.
 */
 static void	load_all_textures(t_simu *simu)
 {
-	get_texture_data(simu, 1, simu->map->north);
-	get_texture_data(simu, 0, simu->map->south);
-	get_texture_data(simu, 3, simu->map->east);
-	get_texture_data(simu, 2, simu->map->west);
+	get_texture_data(simu, 0, simu->map->north);
+	get_texture_data(simu, 1, simu->map->south);
+	get_texture_data(simu, 2, simu->map->east);
+	get_texture_data(simu, 3, simu->map->west);
 }
 
 /*
