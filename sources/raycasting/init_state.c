@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/30 19:29:10 by paboute           #+#    #+#             */
-/*   Updated: 2025/12/11 14:49:20 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/12 03:40:10 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,8 +85,8 @@ void	init_player_state(t_simu *simu)
 	simu->rotspeed = ROT_SPD;
 	simu->wall_size = 1.0;
 	simu->char_size = 0.5;
-	if (COL_RAD > 0 && COL_RAD < 0.5)
-		simu->coll_radius = COL_RAD * simu->wall_size;
+	if (simu->coll_radius > 0 && simu->coll_radius < 0.5)
+		simu->coll_radius = simu->coll_radius * simu->wall_size;
 	else
 		simu->coll_radius = 0.25 * simu->wall_size;
 	if (MOV_SPD > 0 && MOV_SPD < simu->coll_radius)
