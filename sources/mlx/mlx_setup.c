@@ -34,10 +34,10 @@ Loads all wall textures.
 */
 static void	load_all_textures(t_simu *simu)
 {
-	get_texture_data(simu, 0, simu->map->north);
-	get_texture_data(simu, 1, simu->map->south);
-	get_texture_data(simu, 2, simu->map->east);
-	get_texture_data(simu, 3, simu->map->west);
+	get_texture_data(simu, 1, simu->map->north);
+	get_texture_data(simu, 0, simu->map->south);
+	get_texture_data(simu, 3, simu->map->east);
+	get_texture_data(simu, 2, simu->map->west);
 }
 
 /*
