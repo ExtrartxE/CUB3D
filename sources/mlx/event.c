@@ -12,6 +12,7 @@
 
 #include "../../includes/struct/mlx_data.h"
 #include "../../includes/struct/raycasting.h"
+#include "../../includes/printer.h"
 
 /*
 Closes the window and cleans all allocated resources.
@@ -31,6 +32,7 @@ int	handle_keys(t_simu *simu)
 	int	x;
 
 	update_player_state(simu);
+	print_simu_data(simu);
 	x = 0;
 	while (x < simu->mlx_data->width)
 	{
@@ -51,6 +53,7 @@ Sets up all hooks and starts the MLX game loop.
 */
 void	start_game(t_simu *simu)
 {
+	printf("\033[2J");
 	mlx_hook(simu->mlx_data->mlx_win, 17, 0, close_window_hook, simu);
 	mlx_hook(simu->mlx_data->mlx_win, 2, 1L << 0, key_press, simu);
 	mlx_hook(simu->mlx_data->mlx_win, 3, 1L << 1, key_release, simu);

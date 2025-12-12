@@ -3,15 +3,15 @@ SO ./textures/blue_brick_wall_128.xpm
 WE ./textures/green_brick_wall_128.xpm
 EA ./textures/yellow_brick_wall_128.xpm
 
-F 220,100,0
-C 225,30,0
+F 63,155,11
+C 135,206,250
 
    11111
    10001
    10001
 11110001111
 10000000001
-10000100001
+100E0100001
 10000000001
 11110001111
    10001

@@ -6,11 +6,11 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 15:58:44 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 13:34:59 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/11 15:14:11 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/main.h"
+#include "../../includes/parser.h"
 
 /*
 Checks if the color follows a RRR,GGG,BBB format.
@@ -99,6 +99,9 @@ static	int	parse_line(t_map **map, int elem, char *data)
 {
 	int	reader;
 
+	if ((elem < 5 && !ft_belongto(data[2], " \t\v\f\r"))
+		|| (elem > 4 && !ft_belongto(data[1], " \t\v\f\r")))
+		return (-1);
 	if ((elem == 1 && (*map)->north) || (elem == 2 && (*map)->east)
 		|| (elem == 3 && (*map)->south) || (elem == 4 && (*map)->west)
 		|| (elem == 5 && (*map)->floor[0] >= 0)
@@ -140,17 +143,17 @@ static	void	parser_checker(t_map **map, char *line, int fd)
 	while (line[reader] && ft_belongto(line[reader], " \t\v\f\r"))
 		reader++;
 	if (!ft_strncmp(&line[reader], "NO", 2))
-		doubly = parse_line(map, 1, line);
+		doubly = parse_line(map, 1, &line[reader]);
 	else if (!ft_strncmp(&line[reader], "EA", 2))
-		doubly = parse_line(map, 2, line);
+		doubly = parse_line(map, 2, &line[reader]);
 	else if (!ft_strncmp(&line[reader], "SO", 2))
-		doubly = parse_line(map, 3, line);
+		doubly = parse_line(map, 3, &line[reader]);
 	else if (!ft_strncmp(&line[reader], "WE", 2))
-		doubly = parse_line(map, 4, line);
+		doubly = parse_line(map, 4, &line[reader]);
 	else if (line[reader] == 'F' && ft_belongto(line[reader + 1], " \t\v\f\r"))
-		doubly = parse_line(map, 5, line);
+		doubly = parse_line(map, 5, &line[reader]);
 	else if (line[reader] == 'C' && ft_belongto(line[reader + 1], " \t\v\f\r"))
-		doubly = parse_line(map, 6, line);
+		doubly = parse_line(map, 6, &line[reader]);
 	else
 		error_corrupt_or_missing(fd, map, line);
 	if (doubly > 0)
@@ -197,9 +200,6 @@ t_map	*texture_and_validity_parser(int fd)
 		free(curr_line);
 		curr_line = ft_get_next_line(fd);
 	}
-	/*/////////////////NECESSARY///////////////////////
-	check_textures_existence(&map_data, curr_line, fd);
-	/////////////////////////////////////////////////*/
 	parser_map(&map_data, curr_line, fd);
 	return (map_data);
 }

@@ -6,11 +6,11 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 17:08:09 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/03 13:35:02 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/11 14:31:44 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/main.h"
+#include "../../includes/parser.h"
 
 /*
 Returns 1 if the char 'c' is found inside the array 'set'

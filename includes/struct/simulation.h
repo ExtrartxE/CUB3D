@@ -58,8 +58,8 @@ typedef struct s_simu
 	double		dir_y;
 	double		movespeed;
 	double		rotspeed;
-	int			x_calc;
-	int			y_calc;
+	double		x_calc;
+	double		y_calc;
 	double		x_view;
 	double		y_view;
 	double		angle;

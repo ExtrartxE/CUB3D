@@ -1,16 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   map.c                                              :+:      :+:    :+:   */
+/*   map copy.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
+/*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 14:34:26 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/10 15:02:32 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/11 14:53:14 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/main.h"
+#include "../../includes/struct/map.h"
+#include "../../includes/parser.h"
 
 /*
 Converts R, G, B components (0-255) into a single ARGB integer color value.
