@@ -1,0 +1,11 @@
+NO ./textures/N_128.xpm
+SO ./textures/S_128.xpm
+WE ./textures/W_128.xpm
+EA ./textures/E_128.xpm
+
+F 63,155,11
+C 225, 30 ,0
+
+111
+1S1
+111

@@ -6,7 +6,7 @@
 /*   By: praucq <praucq@student.s19.be>             +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/03 13:17:21 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/11 17:09:02 by praucq           ###   ########.fr       */
+/*   Updated: 2025/12/12 17:04:33 by praucq           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,8 @@ void	walking(t_simu *simu)
 	double	dir;
 
 	dir = calculate_dir(simu);
+	if (dir == 0.0 && (!simu->mlx_data->forward || simu->mlx_data->back))
+		return ;
 	simu->x_calc = simu->x_view + simu->movespeed * cos(dir);
 	simu->y_calc = simu->y_view + simu->movespeed * sin(dir);
 	simu->index_x = (int)(simu->x_calc / simu->wall_size);
@@ -78,10 +80,9 @@ void	walking(t_simu *simu)
 		|| simu->index_y < 1 || simu->index_y > simu->map->height
 		|| simu->map->map[simu->index_x][simu->index_y] != '0')
 	{
-		printf("\033[%d;%dH", 15, 10);
-		printf("Respawn due to phasing through walls.\n");
-		printf("Should this message appears at any moment, it means something");
-		printf(" went wrong with our precautions.\n");
+		printf("\033[%d;%dHRespawn due to phasing through ", 15, 10);
+		printf("walls.\nShould this message appears at any moment, ");
+		printf("it means something went wrong with our precautions.\n");
 		simu->index_x = simu->map->start_x;
 		simu->index_y = simu->map->start_y;
 		simu->x_view = (simu->index_x + 0.5) * simu->wall_size;
