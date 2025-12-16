@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/02 16:45:34 by praucq            #+#    #+#             */
-/*   Updated: 2025/12/12 03:21:01 by paboute          ###   ########.fr       */
+/*   Updated: 2025/12/16 13:50:49 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ Does allow for collisions with two walls in the cell corner.
 void	collision_simple(t_simu *simu, int region, int ind_x, int ind_y)
 {
 	double	coll_radius;
-	
+
 	coll_radius = simu->coll_radius;
 	if ((region == 4 || region == 3 || region == 2)
 		&& simu->map->map[ind_x][ind_y + 1] == '1')
